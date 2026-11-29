@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Khan · AI Engineer</title>
+<meta name="description" content="Abdullah Khan, AI engineer: LLMs, agentic AI and production MLOps. Self-hosted LLM platforms, Arabic RAG, AI agents and multimodal pipelines.">
+<meta property="og:title" content="Abdullah Khan · AI Engineer">
+<meta property="og:description" content="LLMs, agentic AI and production MLOps. Nearly six years taking AI from prototype to production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f5; --surface:#ffffff; --surface-2:#f0f1ee; --text:#17191c; --muted:#5b6168;
+  --border:#e3e4e0; --accent:#0f766e; --accent-strong:#0b5e58; --accent-soft:#e3f3f1;
+  --node:#ffffff; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0e11; --surface:#12171c; --surface-2:#171d23; --text:#e8eaec; --muted:#9aa3ac;
+    --border:#242c34; --accent:#2dd4bf; --accent-strong:#5eead4; --accent-soft:#0f2e2c;
+    --node:#151b21; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0e11; --surface:#12171c; --surface-2:#171d23; --text:#e8eaec; --muted:#9aa3ac;
+  --border:#242c34; --accent:#2dd4bf; --accent-strong:#5eead4; --accent-soft:#0f2e2c;
+  --node:#151b21; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-strong)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+@media (min-width:720px){.wrap{padding:0 32px}}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-weight:700;color:var(--text);letter-spacing:-.01em}
+.nav-links{display:none;gap:24px;font-size:14px}
+.nav-links a{color:var(--muted)} .nav-links a:hover{color:var(--text)}
+@media (min-width:820px){.nav-links{display:flex}}
+.theme-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;width:36px;height:36px;cursor:pointer;display:grid;place-items:center}
+
+/* hero */
+.hero{padding:72px 0 48px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:6px 12px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:20px 0 12px}
+.role{font-size:clamp(18px,2.4vw,22px);color:var(--accent);font-weight:600;margin-bottom:16px}
+.lede{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:680px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.btn:hover{border-color:var(--accent);color:var(--text)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#062a27}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#062a27}}
+.btn.primary:hover{background:var(--accent-strong);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:48px}
+@media (min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* sections */
+section{padding:56px 0}
+.sec-head{margin-bottom:28px}
+.sec-head .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h2{font-size:clamp(26px,3.6vw,34px);letter-spacing:-.02em;line-height:1.15;margin-top:6px}
+.sec-head p{color:var(--muted);margin-top:8px;max-width:640px}
+
+.grid{display:grid;gap:16px}
+@media (min-width:720px){.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:980px){.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.card h3{font-size:17px;margin-bottom:8px;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:15px}
+.ico{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+
+/* case studies */
+.case{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-bottom:24px}
+@media (min-width:720px){.case{padding:32px}}
+.case-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.num{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--accent)}
+.case h3{font-size:clamp(20px,2.6vw,26px);letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.case .sum{color:var(--muted);max-width:760px}
+.case-body{display:grid;gap:24px;margin-top:20px}
+@media (min-width:900px){.case-body{grid-template-columns:1fr 1fr}}
+.case h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px;font-weight:600}
+.case ul{list-style:none}
+.case li{position:relative;padding-left:18px;margin-bottom:8px;font-size:15px}
+.case li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:2px;background:var(--accent)}
+.results{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.result{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:12px;padding:10px 14px}
+.result b{display:block;font-size:20px;color:var(--accent);letter-spacing:-.01em;line-height:1.2}
+.result span{font-size:12px;color:var(--muted)}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:"JetBrains Mono",monospace;font-size:12px;padding:4px 8px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);color:var(--text)}
+.diagram{margin-top:24px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:640px;height:auto;padding:16px}
+.diagram figcaption{font-size:12px;color:var(--muted);padding:0 16px 12px}
+
+/* svg diagram styles */
+.d-node{fill:var(--node);stroke:var(--border);stroke-width:1.5}
+.d-acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.d-t{fill:var(--text);font:600 13px Inter,sans-serif}
+.d-s{fill:var(--muted);font:400 11px Inter,sans-serif}
+.d-k{fill:var(--accent);font:600 12px "JetBrains Mono",monospace}
+.d-edge{stroke:var(--muted);stroke-width:1.5;fill:none}
+.d-dash{stroke:var(--accent);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+.d-arrow{fill:var(--muted)}
+
+/* timeline */
+.tl{border-left:2px solid var(--border);margin-left:6px}
+.tl-item{position:relative;padding:0 0 28px 24px}
+.tl-item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl-item .when{font-size:13px;color:var(--muted)}
+.tl-item h3{font-size:17px;letter-spacing:-.01em}
+.tl-item .org{color:var(--accent);font-weight:600;font-size:15px}
+.tl-item p{color:var(--muted);font-size:15px;margin-top:4px;max-width:720px}
+
+/* skills */
+.skill-group h3{font-size:15px;margin-bottom:10px}
+.skill-group .stack{gap:8px}
+
+/* contact */
+.contact{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px 22px;text-align:center;box-shadow:var(--shadow)}
+.contact p{color:var(--muted);max-width:560px;margin:10px auto 0}
+.contact .ctas{justify-content:center}
+footer{padding:32px 0 48px;color:var(--muted);font-size:13px;text-align:center}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand">Abdullah Khan</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Case studies</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle light or dark theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Available now · Riyadh · works US hours (9–5 PT)</span>
+    <h1>Abdullah Khan</h1>
+    <p class="role">AI Engineer · LLMs, Agentic AI &amp; Production MLOps</p>
+    <p class="lede">I turn vague AI ideas into secure, measurable systems that people actually use: self-hosted LLM platforms, guarded RAG and agents, and multimodal pipelines, built on-site with government, investment and financial-services teams.</p>
+    <div class="ctas">
+      <a class="btn primary" data-link="toptal" href="#">Hire me on Toptal</a>
+      <a class="btn" href="#work">See case studies</a>
+      <a class="btn" data-link="github" href="#">GitHub</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>~6 yrs</b><span>shipping AI to production</span></div>
+      <div class="stat"><b>400+</b><span>users on a national AI program</span></div>
+      <div class="stat"><b>40%</b><span>fewer hallucinations in Arabic RAG</span></div>
+      <div class="stat"><b>6×</b><span>faster multimodal pipeline</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="k">What I do</div>
+      <h2>Where I can help your team</h2>
+    </div>
+    <div class="grid g4">
+      <div class="card">
+        <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg></div>
+        <h3>LLM apps &amp; AI agents</h3>
+        <p>RAG and multi-step agents with LangGraph and MCP tools, plus guardrails, permissions and human approval where it matters.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+        <h3>Self-hosted LLM platforms</h3>
+        <p>Private GPU inference with vLLM, Triton and NIM on Kubernetes/OpenShift, behind one gateway. Faster responses, data stays in-house.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>Fine-tuning &amp; evaluation</h3>
+        <p>SFT, LoRA/QLoRA and DPO, with golden datasets, LLM-as-judge and latency benchmarks so quality is measured, not guessed.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 1-3.5 3-3.5s3 1.5 3 3.5"/></svg></div>
+        <h3>Applied ML for business</h3>
+        <p>Segmentation, churn and propensity, lifetime value and forecasting models, turned into executive KPIs and dashboards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="k">Selected work</div>
+      <h2>Case studies</h2>
+      <p>Client systems and data are confidential. These diagrams are my own simplified drawings of each architecture.</p>
+    </div>
+
+    <!-- CASE 1 -->
+    <article class="case" id="case-video">
+      <div class="case-top"><span class="num">01</span><span class="tag">Government · Saudi Ministry of Commerce</span><span class="tag">Multimodal GenAI</span></div>
+      <h3>Arabic slide-to-video AI presenter</h3>
+      <p class="sum">A fully self-hosted, open-source pipeline that turns a slide deck into a narrated, lip-synced presenter video in Saudi-dialect Arabic, with no data leaving the ministry's servers.</p>
+      <div class="case-body">
+        <div>
+          <h4>What I built</h4>
+          <ul>
+            <li>OCR and slide understanding with a quantized Qwen2.5-VL vision-language model.</li>
+            <li>Fine-tuned the XTTS voice model on about 20 hours of Saudi-dialect speech, using CATT to add the diacritics needed for natural dialect pronunciation.</li>
+            <li>LatentSync lip-sync to produce the final presenter video.</li>
+            <li>Moved GPU scheduling to NVIDIA Triton for dynamic allocation across 8× L40S GPUs.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Results</h4>
+          <div class="results">
+            <div class="result"><b>30 s → 5 s</b><span>per slide (6× faster)</span></div>
+            <div class="result"><b>10</b><span>concurrent users</span></div>
+          </div>
+          <p class="sum" style="font-size:15px;margin-bottom:16px">In informal listening, most people could not tell the voice was AI-generated.</p>
+          <div class="stack"><span class="chip">Qwen2.5-VL</span><span class="chip">XTTS</span><span class="chip">CATT</span><span class="chip">LatentSync</span><span class="chip">NVIDIA Triton</span><span class="chip">L40S</span><span class="chip">PyTorch</span></div>
+        </div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 270" role="img" aria-label="Pipeline: slide deck, Qwen2.5-VL OCR, script with diacritization, XTTS voice, LatentSync video, all scheduled on NVIDIA Triton across 8 L40S GPUs">
+          <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+          <rect class="d-node" x="10" y="30" width="132" height="62" rx="10"/><text class="d-t" x="76" y="56" text-anchor="middle">Slide deck</text><text class="d-s" x="76" y="74" text-anchor="middle">PDF / PPTX</text>
+          <rect class="d-node" x="162" y="30" width="132" height="62" rx="10"/><text class="d-t" x="228" y="56" text-anchor="middle">Qwen2.5-VL OCR</text><text class="d-s" x="228" y="74" text-anchor="middle">quantized, self-hosted</text>
+          <rect class="d-node" x="314" y="30" width="132" height="62" rx="10"/><text class="d-t" x="380" y="56" text-anchor="middle">Script + CATT</text><text class="d-s" x="380" y="74" text-anchor="middle">Arabic diacritization</text>
+          <rect class="d-node" x="466" y="30" width="132" height="62" rx="10"/><text class="d-t" x="532" y="56" text-anchor="middle">XTTS voice</text><text class="d-s" x="532" y="74" text-anchor="middle">Saudi-dialect fine-tune</text>
+          <rect class="d-node" x="618" y="30" width="132" height="62" rx="10"/><text class="d-t" x="684" y="56" text-anchor="middle">LatentSync</text><text class="d-s" x="684" y="74" text-anchor="middle">lip-sync → MP4</text>
+          <path class="d-edge" d="M142 61H160" marker-end="url(#a1)"/><path class="d-edge" d="M294 61H312" marker-end="url(#a1)"/><path class="d-edge" d="M446 61H464" marker-end="url(#a1)"/><path class="d-edge" d="M598 61H616" marker-end="url(#a1)"/>
+          <path class="d-dash" d="M228 92V170M532 92V170M684 92V170"/>
+          <rect class="d-acc" x="162" y="170" width="588" height="58" rx="10"/><text class="d-t" x="456" y="195" text-anchor="middle">NVIDIA Triton Inference Server</text><text class="d-s" x="456" y="213" text-anchor="middle">dynamic GPU allocation · 8× L40S (48 GB) · 10 concurrent users</text>
+          <text class="d-k" x="10" y="204">30 s → 5 s</text><text class="d-s" x="10" y="220">per slide</text>
+        </svg>
+        <figcaption>Simplified architecture, drawn by me. No client data.</figcaption>
+      </figure>
+    </article>
+
+    <!-- CASE 2 -->
+    <article class="case" id="case-platform">
+      <div class="case-top"><span class="num">02</span><span class="tag">Government · national AI program</span><span class="tag">LLM infrastructure</span></div>
+      <h3>Sovereign, self-hosted LLM platform</h3>
+      <p class="sum">A private GPU platform serving open-weight LLMs to a 400+ user national program, with every application behind one gateway and all data kept in-country under SDAIA, NDMO and PDPL rules.</p>
+      <div class="case-body">
+        <div>
+          <h4>What I built</h4>
+          <ul>
+            <li>Led the AI engineering team that designed and ran the platform on Red Hat OpenShift with NVIDIA H100 and L40S GPUs (GPU Operator, MIG, time-slicing).</li>
+            <li>Served GPT-OSS-120B, Qwen, DeepSeek and Llama through vLLM, Triton and NVIDIA NIM.</li>
+            <li>Put a LiteLLM gateway in front so every app uses one API with model routing and usage tracking.</li>
+            <li>GitOps CI/CD with Docker and Kubernetes; benchmarked models on Arabic tasks for TTFT, latency and quality.</li>
+            <li>Set up a private coding assistant (self-hosted Qwen in VS Code) so no PII left the environment.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Results</h4>
+          <div class="results">
+            <div class="result"><b>7 s → 0.9 s</b><span>time to first token</span></div>
+            <div class="result"><b>−30%</b><span>inference latency</span></div>
+            <div class="result"><b>99%+</b><span>endpoint uptime</span></div>
+          </div>
+          <div class="stack"><span class="chip">OpenShift</span><span class="chip">Kubernetes</span><span class="chip">vLLM</span><span class="chip">NVIDIA Triton</span><span class="chip">NVIDIA NIM</span><span class="chip">LiteLLM</span><span class="chip">H100</span><span class="chip">GPT-OSS-120B</span><span class="chip">Qwen</span></div>
+        </div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 320" role="img" aria-label="Layered platform: applications, LiteLLM gateway, serving engines vLLM, Triton and NIM, on OpenShift with NVIDIA GPU Operator">
+          <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+          <rect class="d-node" x="10" y="10" width="175" height="46" rx="10"/><text class="d-t" x="97" y="38" text-anchor="middle">Arabic RAG apps</text>
+          <rect class="d-node" x="198" y="10" width="175" height="46" rx="10"/><text class="d-t" x="285" y="38" text-anchor="middle">AI agents</text>
+          <rect class="d-node" x="386" y="10" width="175" height="46" rx="10"/><text class="d-t" x="473" y="38" text-anchor="middle">Private coding assistant</text>
+          <rect class="d-node" x="574" y="10" width="176" height="46" rx="10"/><text class="d-t" x="662" y="38" text-anchor="middle">Slide-to-video</text>
+          <path class="d-edge" d="M97 56V88" marker-end="url(#a2)"/><path class="d-edge" d="M285 56V88" marker-end="url(#a2)"/><path class="d-edge" d="M473 56V88" marker-end="url(#a2)"/><path class="d-edge" d="M662 56V88" marker-end="url(#a2)"/>
+          <rect class="d-acc" x="10" y="90" width="740" height="52" rx="10"/><text class="d-t" x="380" y="113" text-anchor="middle">LiteLLM gateway</text><text class="d-s" x="380" y="130" text-anchor="middle">one API · model routing · keys &amp; usage tracking</text>
+          <path class="d-edge" d="M130 142V168" marker-end="url(#a2)"/><path class="d-edge" d="M380 142V168" marker-end="url(#a2)"/><path class="d-edge" d="M630 142V168" marker-end="url(#a2)"/>
+          <rect class="d-node" x="10" y="170" width="240" height="56" rx="10"/><text class="d-t" x="130" y="194" text-anchor="middle">vLLM</text><text class="d-s" x="130" y="212" text-anchor="middle">GPT-OSS-120B · Qwen · DeepSeek</text>
+          <rect class="d-node" x="260" y="170" width="240" height="56" rx="10"/><text class="d-t" x="380" y="194" text-anchor="middle">NVIDIA Triton</text><text class="d-s" x="380" y="212" text-anchor="middle">multimodal · dynamic GPU allocation</text>
+          <rect class="d-node" x="510" y="170" width="240" height="56" rx="10"/><text class="d-t" x="630" y="194" text-anchor="middle">NVIDIA NIM</text><text class="d-s" x="630" y="212" text-anchor="middle">optimized model containers</text>
+          <path class="d-edge" d="M130 226V250" marker-end="url(#a2)"/><path class="d-edge" d="M380 226V250" marker-end="url(#a2)"/><path class="d-edge" d="M630 226V250" marker-end="url(#a2)"/>
+          <rect class="d-acc" x="10" y="252" width="740" height="58" rx="10"/><text class="d-t" x="380" y="276" text-anchor="middle">Red Hat OpenShift + NVIDIA GPU Operator</text><text class="d-s" x="380" y="294" text-anchor="middle">H100 &amp; L40S · MIG · time-slicing · GitOps CI/CD</text>
+        </svg>
+        <figcaption>Simplified architecture, drawn by me. No client data.</figcaption>
+      </figure>
+    </article>
+
+    <!-- CASE 3 -->
+    <article class="case" id="case-rag">
+      <div class="case-top"><span class="num">03</span><span class="tag">Government · regulated content</span><span class="tag">RAG &amp; agents</span></div>
+      <h3>Arabic RAG with guarded agents</h3>
+      <p class="sum">Question answering and policy summarization over Arabic regulatory documents, built so answers stay grounded in sources and risky actions need a human to approve them.</p>
+      <div class="case-body">
+        <div>
+          <h4>What I built</h4>
+          <ul>
+            <li>Arabic-aware document chunking and retrieval over a vector store.</li>
+            <li>LangGraph agent workflows that plan, retrieve, call tools and loop.</li>
+            <li>Guardrails against prompt injection and hallucination, scoped agent permissions and human approval steps.</li>
+            <li>An evaluation set-up with golden datasets and LLM-as-judge scoring.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Results</h4>
+          <div class="results">
+            <div class="result"><b>−40%</b><span>hallucinations</span></div>
+          </div>
+          <div class="stack"><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">Qwen</span><span class="chip">GPT-OSS</span><span class="chip">FAISS / Milvus</span><span class="chip">Langfuse</span><span class="chip">FastAPI</span></div>
+        </div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 270" role="img" aria-label="Flow: user question, input guardrail, LangGraph agent with retriever and tools, LLM draft, output checks with human approval">
+          <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+          <rect class="d-node" x="10" y="30" width="132" height="62" rx="10"/><text class="d-t" x="76" y="56" text-anchor="middle">User question</text><text class="d-s" x="76" y="74" text-anchor="middle">Arabic or English</text>
+          <rect class="d-node" x="162" y="30" width="132" height="62" rx="10"/><text class="d-t" x="228" y="56" text-anchor="middle">Input guardrail</text><text class="d-s" x="228" y="74" text-anchor="middle">prompt-injection check</text>
+          <rect class="d-acc" x="314" y="30" width="132" height="62" rx="10"/><text class="d-t" x="380" y="56" text-anchor="middle">LangGraph agent</text><text class="d-s" x="380" y="74" text-anchor="middle">plan · route · loop</text>
+          <rect class="d-node" x="466" y="30" width="132" height="62" rx="10"/><text class="d-t" x="532" y="56" text-anchor="middle">LLM draft</text><text class="d-s" x="532" y="74" text-anchor="middle">with citations</text>
+          <rect class="d-node" x="618" y="30" width="132" height="62" rx="10"/><text class="d-t" x="684" y="56" text-anchor="middle">Output checks</text><text class="d-s" x="684" y="74" text-anchor="middle">grounding · human approval</text>
+          <path class="d-edge" d="M142 61H160" marker-end="url(#a3)"/><path class="d-edge" d="M294 61H312" marker-end="url(#a3)"/><path class="d-edge" d="M446 61H464" marker-end="url(#a3)"/><path class="d-edge" d="M598 61H616" marker-end="url(#a3)"/>
+          <path class="d-dash" d="M355 92L285 160M405 92L475 160"/>
+          <rect class="d-node" x="190" y="160" width="190" height="58" rx="10"/><text class="d-t" x="285" y="184" text-anchor="middle">Retriever</text><text class="d-s" x="285" y="202" text-anchor="middle">Arabic-aware chunks · vector DB</text>
+          <rect class="d-node" x="390" y="160" width="190" height="58" rx="10"/><text class="d-t" x="485" y="184" text-anchor="middle">Tools</text><text class="d-s" x="485" y="202" text-anchor="middle">scoped permissions</text>
+          <text class="d-k" x="618" y="190">−40%</text><text class="d-s" x="618" y="206">hallucinations</text>
+        </svg>
+        <figcaption>Simplified architecture, drawn by me. No client data.</figcaption>
+      </figure>
+    </article>
+
+    <!-- CASE 4 -->
+    <article class="case" id="case-lam">
+      <div class="case-top"><span class="num">04</span><span class="tag">AI startup · Agile Loop</span><span class="tag">Autonomous agents</span></div>
+      <h3>Large Action Model agents</h3>
+      <p class="sum">Agents that go beyond chat to carry out multi-step tasks inside enterprise software, built while I grew from junior engineer to team lead of 23.</p>
+      <div class="case-body">
+        <div>
+          <h4>What I built</h4>
+          <ul>
+            <li>Large Action Models that plan a goal into steps and pick the next action in real applications.</li>
+            <li>Training with multi-agent reinforcement learning, RLHF, DPO and GRPO.</li>
+            <li>Tool access through MCP servers (including Slack); Llama and Mistral deployed on-premises.</li>
+            <li>Led 5 AI engineers and 18 data annotators running the data and quality loop.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Also at Agile Loop</h4>
+          <div class="results">
+            <div class="result"><b>−40%</b><span>HR processing time (Azure OpenAI HR bot)</span></div>
+            <div class="result"><b>+30%</b><span>department efficiency (HR &amp; finance bots)</span></div>
+          </div>
+          <div class="stack"><span class="chip">PyTorch</span><span class="chip">RLHF</span><span class="chip">DPO</span><span class="chip">GRPO</span><span class="chip">MCP</span><span class="chip">Azure OpenAI</span><span class="chip">Vertex AI</span><span class="chip">Django</span><span class="chip">React</span></div>
+        </div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 270" role="img" aria-label="Agent loop: user goal, planner LLM, action model, enterprise apps through MCP tools, observations fed back, trained with RL, RLHF, DPO and GRPO">
+          <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+          <rect class="d-node" x="10" y="30" width="140" height="62" rx="10"/><text class="d-t" x="80" y="56" text-anchor="middle">User goal</text><text class="d-s" x="80" y="74" text-anchor="middle">"file this request"</text>
+          <rect class="d-node" x="170" y="30" width="150" height="62" rx="10"/><text class="d-t" x="245" y="56" text-anchor="middle">Planner LLM</text><text class="d-s" x="245" y="74" text-anchor="middle">break into steps</text>
+          <rect class="d-acc" x="340" y="30" width="180" height="62" rx="10"/><text class="d-t" x="430" y="56" text-anchor="middle">Action model</text><text class="d-s" x="430" y="74" text-anchor="middle">choose next UI / API action</text>
+          <rect class="d-node" x="540" y="30" width="210" height="62" rx="10"/><text class="d-t" x="645" y="56" text-anchor="middle">Enterprise apps</text><text class="d-s" x="645" y="74" text-anchor="middle">via MCP tools (e.g. Slack)</text>
+          <path class="d-edge" d="M150 61H168" marker-end="url(#a4)"/><path class="d-edge" d="M320 61H338" marker-end="url(#a4)"/><path class="d-edge" d="M520 61H538" marker-end="url(#a4)"/>
+          <path class="d-edge" d="M645 92V130H245V94" marker-end="url(#a4)"/><text class="d-s" x="445" y="148" text-anchor="middle">observation → next step</text>
+          <rect class="d-acc" x="170" y="185" width="580" height="58" rx="10"/><text class="d-t" x="460" y="209" text-anchor="middle">Training loop</text><text class="d-s" x="460" y="227" text-anchor="middle">multi-agent RL · RLHF · DPO · GRPO · 18-person annotation team</text>
+          <path class="d-dash" d="M460 185V160"/>
+        </svg>
+        <figcaption>Simplified architecture, drawn by me. No client data.</figcaption>
+      </figure>
+    </article>
+
+    <!-- CASE 5 -->
+    <article class="case" id="case-foundry">
+      <div class="case-top"><span class="num">05</span><span class="tag">Sovereign wealth fund</span><span class="tag">Document intelligence</span></div>
+      <h3>Agentic document intelligence on Palantir Foundry</h3>
+      <p class="sum">Turned unstructured capital-project documents (bills of quantities, change requests, cost plans) into structured data that analysts and an AI agent can query.</p>
+      <div class="case-body">
+        <div>
+          <h4>What I built</h4>
+          <ul>
+            <li>Medallion (bronze/silver/gold) pipelines in Foundry with transforms, ontology objects and Functions.</li>
+            <li>AI extraction of line items and costs from project documents, analyzed with pandas and NumPy.</li>
+            <li>A custom agent harness on a self-hosted Kimi K3 model, using Palantir AIP.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Results</h4>
+          <div class="results">
+            <div class="result"><b>3 s → 0.5 s</b><span>time to first token (−83%)</span></div>
+          </div>
+          <div class="stack"><span class="chip">Palantir Foundry</span><span class="chip">Palantir AIP</span><span class="chip">PySpark</span><span class="chip">pandas</span><span class="chip">Kimi K3</span><span class="chip">Python</span></div>
+        </div>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 260" role="img" aria-label="Documents flow through bronze, silver and gold ontology layers in Foundry; an agent harness on self-hosted Kimi K3 answers analysts">
+          <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-arrow"/></marker></defs>
+          <text class="d-k" x="180" y="22">Palantir Foundry · medallion pipelines</text>
+          <rect class="d-node" x="10" y="36" width="150" height="62" rx="10"/><text class="d-t" x="85" y="62" text-anchor="middle">Project documents</text><text class="d-s" x="85" y="80" text-anchor="middle">BOQs · changes · cost plans</text>
+          <rect class="d-node" x="180" y="36" width="110" height="62" rx="10"/><text class="d-t" x="235" y="62" text-anchor="middle">Bronze</text><text class="d-s" x="235" y="80" text-anchor="middle">raw files</text>
+          <rect class="d-node" x="310" y="36" width="120" height="62" rx="10"/><text class="d-t" x="370" y="62" text-anchor="middle">Silver</text><text class="d-s" x="370" y="80" text-anchor="middle">parsed &amp; extracted</text>
+          <rect class="d-acc" x="450" y="36" width="140" height="62" rx="10"/><text class="d-t" x="520" y="62" text-anchor="middle">Gold / Ontology</text><text class="d-s" x="520" y="80" text-anchor="middle">typed project objects</text>
+          <rect class="d-node" x="610" y="36" width="140" height="62" rx="10"/><text class="d-t" x="680" y="62" text-anchor="middle">Analysts</text><text class="d-s" x="680" y="80" text-anchor="middle">cost analysis &amp; Q&amp;A</text>
+          <path class="d-edge" d="M160 67H178" marker-end="url(#a5)"/><path class="d-edge" d="M290 67H308" marker-end="url(#a5)"/><path class="d-edge" d="M430 67H448" marker-end="url(#a5)"/><path class="d-edge" d="M590 67H608" marker-end="url(#a5)"/>
+          <path class="d-dash" d="M520 98V160M680 98V160"/>
+          <rect class="d-acc" x="450" y="160" width="300" height="60" rx="10"/><text class="d-t" x="600" y="185" text-anchor="middle">Agent harness · self-hosted Kimi K3</text><text class="d-s" x="600" y="203" text-anchor="middle">tools over the ontology · TTFT 3 s → 0.5 s</text>
+        </svg>
+        <figcaption>Simplified architecture, drawn by me. No client data.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="k">Experience</div>
+      <h2>Where I've worked</h2>
+    </div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="when">Aug 2026 – Present</div>
+        <h3>Data Scientist</h3>
+        <div class="org">StatusNeo · McKinsey &amp; Company engagement</div>
+        <p>On-site at a leading Saudi financial services firm. I lead a team of five on segmentation, churn, lifetime value, next-best-action and forecasting models, plus the executive KPI suite in bilingual Power BI.</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">May 2026 – Aug 2026</div>
+        <h3>Forward Deployed Engineer (AI + Data)</h3>
+        <div class="org">Global management consulting firm</div>
+        <p>On-site at a sovereign wealth fund. Built Palantir Foundry/AIP document intelligence and a self-hosted LLM agent harness.</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">Mar 2025 – May 2026</div>
+        <h3>Data Scientist + Data Engineer (AI Engineering Lead)</h3>
+        <div class="org">Infosys Consulting · Saudi Ministry of Commerce</div>
+        <p>Led AI engineering on a national AI program for 400+ users, reporting to the Deputy Minister: a self-hosted LLM platform, Arabic RAG and agents, and multimodal GenAI.</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">Dec 2020 – Feb 2025</div>
+        <h3>Junior AI Engineer → AI Engineer → AI Team Lead</h3>
+        <div class="org">Agile Loop</div>
+        <p>Built Large Action Model agents, enterprise chatbots on Azure OpenAI, and Django/FastAPI/React products on GCP and Azure. Led a team of 23 in my final year.</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">Dec 2022 – Mar 2025</div>
+        <h3>Freelance AI Consultant</h3>
+        <div class="org">Fiverr &amp; Upwork</div>
+        <p>Advised VCs, founders and researchers in Europe, MENA and North America on AI feasibility and LLM adoption. 5-star rating on every engagement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="k">Toolbox</div>
+      <h2>Skills</h2>
+    </div>
+    <div class="grid g2">
+      <div class="card skill-group"><h3>LLMs &amp; agents</h3><div class="stack"><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">LlamaIndex</span><span class="chip">CrewAI</span><span class="chip">AutoGen</span><span class="chip">MCP</span><span class="chip">RAG</span><span class="chip">Structured outputs</span><span class="chip">Guardrails</span></div></div>
+      <div class="card skill-group"><h3>Models &amp; training</h3><div class="stack"><span class="chip">PyTorch</span><span class="chip">Hugging Face</span><span class="chip">TensorFlow</span><span class="chip">SFT</span><span class="chip">LoRA / QLoRA</span><span class="chip">DPO</span><span class="chip">RLHF</span><span class="chip">GRPO</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span></div></div>
+      <div class="card skill-group"><h3>Inference &amp; MLOps</h3><div class="stack"><span class="chip">vLLM</span><span class="chip">NVIDIA Triton</span><span class="chip">NVIDIA NIM</span><span class="chip">SGLang</span><span class="chip">Ollama</span><span class="chip">LiteLLM</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">OpenShift</span><span class="chip">MLflow</span></div></div>
+      <div class="card skill-group"><h3>Cloud &amp; data</h3><div class="stack"><span class="chip">Azure OpenAI</span><span class="chip">Azure AI Foundry</span><span class="chip">Vertex AI</span><span class="chip">GKE</span><span class="chip">Palantir Foundry</span><span class="chip">PostgreSQL</span><span class="chip">Pinecone</span><span class="chip">Milvus</span><span class="chip">Neo4j</span><span class="chip">Power BI</span></div></div>
+      <div class="card skill-group"><h3>Evaluation &amp; observability</h3><div class="stack"><span class="chip">LLM-as-judge</span><span class="chip">Golden datasets</span><span class="chip">LangSmith</span><span class="chip">Langfuse</span><span class="chip">Braintrust</span><span class="chip">TTFT &amp; latency</span></div></div>
+      <div class="card skill-group"><h3>Software</h3><div class="stack"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">Flask</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">Redis</span><span class="chip">MongoDB</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="feedback">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="k">Feedback &amp; background</div>
+      <h2>Clients, education and research</h2>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Client feedback</h3>
+        <p>5-star rating on every freelance engagement on Fiverr and Upwork (2022–2025).</p>
+        <!-- REVIEWS: paste real client quotes here, one block each:
+        <blockquote style="margin-top:14px;padding-left:14px;border-left:3px solid var(--accent);color:var(--text);font-size:15px">"Quote text." <span style="display:block;color:var(--muted);font-size:13px;margin-top:4px">First name, Country · Fiverr</span></blockquote>
+        -->
+      </div>
+      <div class="card">
+        <h3>Education &amp; publications</h3>
+        <p><b style="color:var(--text)">BS in Artificial Intelligence</b><br>Ghulam Ishaq Khan Institute (GIKI), Huawei-partnered program</p>
+        <p style="margin-top:10px">Harnessing Deep Learning for Precision Tree Extraction in ArcGIS Pro<br>SSVSM: An SEO-SEM Model to Improve E-commerce Product Visibility</p>
+        <p style="margin-top:10px">English (IELTS 8.0) · Urdu · Hindi · Arabic (working)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Let's build something that ships</h2>
+      <p>Available immediately for full-time or part-time work. I work US hours from Riyadh: the whole Pacific business day, and any US time zone for full-time roles.</p>
+      <div class="ctas">
+        <a class="btn primary" data-link="toptal" href="#">Hire me on Toptal</a>
+        <a class="btn" data-link="linkedin" href="#">LinkedIn</a>
+        <a class="btn" data-link="github" href="#">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Abdullah Khan · Diagrams are simplified drawings; no client data is shown.</div>
+</footer>
+
+<script>
+/* ===== EDIT YOUR LINKS HERE. Leave a link empty ('') to hide its button. ===== */
+const LINKS = {
+  toptal:   '',   // e.g. 'https://www.toptal.com/resume/your-name'
+  github:   'https://github.com/abdullahkhan-data',
+  linkedin: 'https://www.linkedin.com/in/ak901d'
+};
+/* ========================================================================== */
+document.querySelectorAll('[data-link]').forEach(a => {
+  const url = LINKS[a.dataset.link];
+  if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+  else { a.classList.add('hidden'); }
+});
+document.getElementById('yr').textContent = new Date().getFullYear();
+const root = document.documentElement, btn = document.getElementById('themeBtn');
+try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+btn.addEventListener('click', () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+});
+</script>
+</body>
+</html>
