@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Khan;Abdullah;;;
+FN:Abdullah Khan
+TITLE:AI Engineer · LLMs, Agentic AI & MLOps
+TEL;TYPE=CELL,VOICE:+966544257949
+EMAIL;TYPE=INTERNET:abdullahkhancsc@gmail.com
+URL:https://abdullahkhan-data.github.io
+URL;TYPE=LinkedIn:https://www.linkedin.com/in/ak901d
+ADR;TYPE=WORK:;;;Riyadh;;;Saudi Arabia
+NOTE:AI engineer: self-hosted LLM platforms, guarded RAG and agents, multimodal GenAI. Works US hours.
+END:VCARD

@@ -1,13 +1,25 @@
 /* =====================================================================
    EDIT YOUR LINKS HERE. Leave a link empty ('') to hide its button.
    ===================================================================== */
+const EMAIL = ['abdullahkhancsc', 'gmail.com'].join('@');
+const PHONE = ['+966', '54', '425', '7949'];           // shown as +966 54 425 7949
+const PHONE_RAW = PHONE.join('');
+const WA_MSG = 'Hi Abdullah, I found your portfolio and would like to discuss an AI project.';
+
 const LINKS = {
   toptal:   '',   // e.g. 'https://www.toptal.com/resume/your-name'
   linkedin: 'https://www.linkedin.com/in/ak901d',
   github:   'https://github.com/abdullahkhan-data',
-  cv:       ''    // e.g. 'Abdullah_Khan_CV.pdf' (put the PDF next to index.html)
+  booking:  'https://topmate.io/abdullah_khan',
+  cv:       'Abdullah_Khan_AI_Engineer_CV.pdf',
+  whatsapp: 'https://wa.me/' + PHONE_RAW.slice(1) + '?text=' + encodeURIComponent(WA_MSG),
+  phone:    'tel:' + PHONE_RAW
 };
-const EMAIL = ['abdullahkhancsc', 'gmail.com'].join('@');
+
+/* Contact form: get a free access key at https://web3forms.com (enter your email,
+   the key arrives by email) and paste it here. Until then the form opens the
+   visitor's email app with the brief already filled in. */
+const WEB3FORMS_KEY = '';
 
 /* =====================================================================
    CASE STUDIES (only confirmed facts; client names kept as agreed)
@@ -133,6 +145,9 @@ $$('[data-link]').forEach(a => {
   if (url) { a.href = url; if (/^https?:/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; } }
   else a.classList.add('hidden');
 });
+$('#phoneText').textContent = PHONE.join(' ');
+$('#waText').textContent = PHONE.join(' ') + ' · usually replies fast';
+$('#emailText').textContent = EMAIL;
 $('#yr').textContent = new Date().getFullYear();
 
 /* =====================================================================
@@ -150,10 +165,19 @@ grid.innerHTML = CASES.map((c, i) => `
     <div class="wmetric"><div><b>${esc(c.metric[0])}</b><span>${esc(c.metric[1])}</span></div><span class="wopen">${arrow}</span></div>
   </button>`).join('');
 
+const FILTER_NAMES = { all: 'all areas', platform: 'LLM platforms', agents: 'agents & RAG', multimodal: 'multimodal', data: 'data & ML' };
 $$('.filter').forEach(f => f.addEventListener('click', () => {
   $$('.filter').forEach(x => x.setAttribute('aria-pressed', x === f));
   const k = f.dataset.f;
-  $$('.wcard').forEach(card => card.classList.toggle('dim', k !== 'all' && !card.dataset.cat.split(' ').includes(k)));
+  let shown = 0;
+  $$('.wcard').forEach(card => {
+    const match = k === 'all' || card.dataset.cat.split(' ').includes(k);
+    card.classList.toggle('out', !match);
+    card.classList.remove('pop');
+    if (match) { shown++; void card.offsetWidth; card.classList.add('pop', 'in'); }
+  });
+  grid.classList.toggle('filtered', k !== 'all');
+  $('#fcount').textContent = k === 'all' ? '' : `Showing ${shown} of ${CASES.length} case studies · ${FILTER_NAMES[k]}`;
 }));
 
 /* spotlight that follows the mouse */
@@ -227,8 +251,11 @@ const COMMANDS = [
   ...[['work', 'Case studies'], ['capabilities', 'Capabilities'], ['process', 'How I work'], ['experience', 'Experience'], ['stack', 'Stack'], ['about', 'Education & feedback'], ['contact', 'Contact']]
     .map(([id, label]) => ({ label, hint: 'section', run: () => document.getElementById(id).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) })),
   { label: 'Copy email address', hint: 'action', run: copyEmail },
+  { label: 'Send a project brief', hint: 'action', run: () => { document.getElementById('cform').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); setTimeout(() => $('#cform input[name=name]').focus(), 500); } },
+  { label: 'Message on WhatsApp', hint: 'link', run: () => window.open(LINKS.whatsapp, '_blank', 'noopener') },
+  { label: 'Download CV (PDF)', hint: 'link', run: () => { location.href = LINKS.cv; } },
   { label: 'Toggle light / dark theme', hint: 'action', run: toggleTheme },
-  ...Object.entries(LINKS).filter(([, u]) => u).map(([k, u]) => ({ label: 'Open ' + ({ toptal: 'Toptal profile', linkedin: 'LinkedIn', github: 'GitHub', cv: 'CV' }[k]), hint: 'link', run: () => window.open(u, '_blank', 'noopener') }))
+  ...['toptal', 'linkedin', 'github', 'booking'].filter(k => LINKS[k]).map(k => ({ label: ({ toptal: 'Open Toptal profile', linkedin: 'Open LinkedIn', github: 'Open GitHub', booking: 'Book a call' }[k]), hint: 'link', run: () => window.open(LINKS[k], '_blank', 'noopener') }))
 ];
 let sel = 0, filtered = COMMANDS;
 function drawCmds() {
@@ -288,12 +315,59 @@ function copyEmail() {
 }
 $('#copyEmail').addEventListener('click', copyEmail);
 
+/* live clock: shows visitors when I'm working */
+(function clock() {
+  const el = $('#clock'); if (!el) return;
+  const fmt = tz => new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date());
+  const tick = () => { el.textContent = `${fmt('Asia/Riyadh')} in Riyadh · ${fmt('America/Los_Angeles')} in San Francisco`; };
+  tick(); setInterval(tick, 30000);
+})();
+
+/* contact form */
+(function form() {
+  const f = $('#cform'), st = $('#fstatus'), btn = $('#fsend');
+  if (!f) return;
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (d.botcheck) return;
+    let ok = true;
+    ['name', 'email', 'message'].forEach(n => {
+      const el = f.elements[n];
+      const bad = !el.value.trim() || (n === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value));
+      el.classList.toggle('invalid', bad); if (bad) ok = false;
+    });
+    if (!ok) { st.className = 'fstatus err'; st.textContent = 'Please add your name, a valid email and a short message.'; return; }
+    const subject = `Project brief from ${d.name}${d.company ? ' (' + d.company + ')' : ''}`;
+    const text = `Name: ${d.name}\nEmail: ${d.email}\nCompany: ${d.company || '-'}\nEngagement: ${d.engagement}\nStart: ${d.timeline}\n\n${d.message}`;
+    if (!WEB3FORMS_KEY) {
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+      st.className = 'fstatus ok'; st.textContent = 'Your email app should open with the brief filled in. If it doesn’t, email ' + EMAIL + '.';
+      return;
+    }
+    btn.disabled = true; st.className = 'fstatus'; st.textContent = 'Sending…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject, from_name: 'Portfolio website', replyto: d.email, name: d.name, email: d.email, company: d.company, engagement: d.engagement, timeline: d.timeline, message: d.message })
+      });
+      const j = await r.json();
+      if (!j.success) throw new Error(j.message);
+      f.reset(); st.className = 'fstatus ok'; st.textContent = 'Thanks, your brief is in my inbox. I’ll reply within one business day.';
+    } catch (err) {
+      st.className = 'fstatus err'; st.textContent = 'Couldn’t send just now. Please email ' + EMAIL + ' or use WhatsApp.';
+    } finally { btn.disabled = false; }
+  });
+})();
+
+const fab = $('.wa-fab');
 const nav = $('#nav'), bar = $('#progress');
 const sections = $$('main section[id]');
 const navLinks = $$('.nav-links a');
 function onScroll() {
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
   nav.classList.toggle('scrolled', y > 10);
+  if (fab) fab.classList.toggle('show', y > innerHeight * 0.8);
   bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
   let active = '';
   for (const s of sections) if (s.offsetTop - 120 <= y) active = s.id;
