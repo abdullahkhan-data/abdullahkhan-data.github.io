@@ -19,7 +19,7 @@ const LINKS = {
 /* Contact form: get a free access key at https://web3forms.com (enter your email,
    the key arrives by email) and paste it here. Until then the form opens the
    visitor's email app with the brief already filled in. */
-const WEB3FORMS_KEY = '';
+const WEB3FORMS_KEY = 'f6b3d601-c59b-47a7-bc59-2e2fac3d5559';
 
 /* =====================================================================
    CASE STUDIES (only confirmed facts; client names kept as agreed)
