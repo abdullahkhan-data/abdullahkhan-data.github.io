@@ -264,7 +264,7 @@ window.CASES = [
   ],
   "context": "A McKinsey-led commercial transformation at a leading Saudi financial services firm needed a single view of customer value to guide marketing and relationship management. I lead a team of five, working with McKinsey partners and the client’s C-level executives.",
   "constraints": [
-   "SAMA-regulated environment: work only on masked, de-identified data.",
+   "CMA-regulated environment: work only on masked, de-identified data.",
    "Bilingual audience: dashboards in Arabic and English, with row-level security."
   ],
   "approach": [
@@ -272,7 +272,7 @@ window.CASES = [
    "Built churn and propensity models, customer lifetime value, and uplift and next-best-action models.",
    "Ran campaign performance and ROI analytics, plus time-series forecasting of market movements and their impact.",
    "Designed a PostgreSQL data mart and an executive KPI suite in bilingual (Arabic/English) Power BI with DAX and row-level security.",
-   "Worked only on masked, de-identified data in a SAMA-regulated environment."
+   "Worked only on masked, de-identified data in a CMA-regulated environment."
   ],
   "results": [
    [

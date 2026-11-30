@@ -15,7 +15,7 @@
     },
     {
       "q": "Can you build on self-hosted or on-prem infrastructure with data-residency rules?",
-      "a": "Yes, that is most of my recent work. I've built a self-hosted LLM platform on Red Hat OpenShift with H100 and L40S GPUs where data could not leave the client's infrastructure, deployed open models on-premises, and worked on masked, de-identified data in SDAIA, NDMO, PDPL and SAMA-regulated environments."
+      "a": "Yes, that is most of my recent work. I've built a self-hosted LLM platform on Red Hat OpenShift with H100 and L40S GPUs where data could not leave the client's infrastructure, deployed open models on-premises, and worked on masked, de-identified data in SDAIA, NDMO, PDPL and CMA-regulated environments."
     },
     {
       "q": "How do you measure success?",
