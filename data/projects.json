@@ -5,7 +5,7 @@
       "id": "sanad",
       "title": "Sanad",
       "tagline": "Arabic RAG trust benchmark & reference pipeline",
-      "summary": "Measures how far Arabic RAG can be trusted: retrieval, dialect and Arabizi robustness, faithfulness and prompt injection. A step-by-step ladder takes ARCD nDCG@10 from 0.733 to 0.850, with an on-prem API, guardrails and Kubernetes manifests.",
+      "summary": "Measures how far Arabic RAG can be trusted: retrieval, dialect and Arabizi robustness, faithfulness and prompt injection. A step-by-step ladder takes ARCD nDCG@10 from 0.733 to 0.850, and v0.2 lifts Arabizi queries from 0.49 to 0.83, close to clean Arabic. Ships with an on-prem API, guardrails and Kubernetes manifests.",
       "tags": ["Arabic NLP", "RAG evaluation", "Guardrails"],
       "repo": "https://github.com/abdullahkhan-data/Sanad",
       "demo": "https://abdullahkhan-data.github.io/Sanad/",
