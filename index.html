@@ -381,29 +381,45 @@
     </div>
     <div class="projs">
 <!-- BUILD:projects -->
-<article class="proj reveal flagship" data-live="false">
-  <div class="proj-top"><span class="proj-kind">Flagship</span><span class="status wip">In progress</span></div>
+<article class="proj reveal flagship" data-live="true">
+  <div class="proj-top"><span class="proj-kind">Flagship</span><span class="status live-s">Public</span></div>
   <h3>Sanad</h3>
-  <p class="proj-tag">Arabic RAG trust benchmark</p>
-  <p>An open benchmark for how far Arabic retrieval-augmented answers can be trusted.</p>
-  <div class="tags"><span class="tag">Arabic NLP</span><span class="tag">RAG</span><span class="tag">Evaluation</span></div>
-  <div class="proj-links"><span class="muted-s">Repository and demo will be linked here at release.</span></div>
+  <p class="proj-tag">Arabic RAG trust benchmark &amp; reference pipeline</p>
+  <p>Measures how far Arabic RAG can be trusted: retrieval, dialect and Arabizi robustness, faithfulness and prompt injection. A step-by-step ladder takes ARCD nDCG@10 from 0.733 to 0.850, with an on-prem API, guardrails and Kubernetes manifests.</p>
+  <div class="tags"><span class="tag">Arabic NLP</span><span class="tag">RAG evaluation</span><span class="tag">Guardrails</span></div>
+  <div class="proj-links"><a class="btn sm" href="https://github.com/abdullahkhan-data/Sanad" target="_blank" rel="noopener">Code on GitHub</a><a class="btn sm" href="https://abdullahkhan-data.github.io/Sanad/" target="_blank" rel="noopener">Live demo</a></div>
 </article>
-<article class="proj reveal flagship" data-live="false">
-  <div class="proj-top"><span class="proj-kind">Flagship</span><span class="status wip">In progress</span></div>
+<article class="proj reveal flagship" data-live="true">
+  <div class="proj-top"><span class="proj-kind">Flagship</span><span class="status live-s">Public</span></div>
   <h3>LLM Capacity Planner</h3>
   <p class="proj-tag">GPU memory, latency &amp; cost planner for self-hosted LLMs</p>
-  <p>A calculator for sizing self-hosted LLM deployments: GPU memory, latency and cost.</p>
-  <div class="tags"><span class="tag">LLM inference</span><span class="tag">GPU sizing</span><span class="tag">Self-hosting</span></div>
-  <div class="proj-links"><span class="muted-s">Repository and demo will be linked here at release.</span></div>
+  <p>Sizes self-hosted deployments from first principles (GQA, MLA, MoE, quantization, vLLM memory accounting), calibrates against load-test results, and generates vLLM commands and Kubernetes/OpenShift manifests.</p>
+  <div class="tags"><span class="tag">LLM inference</span><span class="tag">GPU sizing</span><span class="tag">On-prem</span></div>
+  <div class="proj-links"><a class="btn sm" href="https://github.com/abdullahkhan-data/LLM-Capacity-Planner" target="_blank" rel="noopener">Code on GitHub</a><a class="btn sm" href="https://abdullahkhan-data.github.io/LLM-Capacity-Planner/" target="_blank" rel="noopener">Calculator</a></div>
+</article>
+<article class="proj reveal flagship" data-live="true">
+  <div class="proj-top"><span class="proj-kind">Flagship</span><span class="status live-s">Public</span></div>
+  <h3>Uplift Decision Lab</h3>
+  <p class="proj-tag">Who to target, with which offer, and what it is worth</p>
+  <p>Five uplift learners, Qini evaluation with confidence intervals, a budget-constrained targeting optimizer, an ROI simulator, and an executive memo whose every number is checked against the run.</p>
+  <div class="tags"><span class="tag">Causal ML</span><span class="tag">Uplift modeling</span><span class="tag">Decision science</span></div>
+  <div class="proj-links"><a class="btn sm" href="https://github.com/abdullahkhan-data/Uplift-Decision-Lab" target="_blank" rel="noopener">Code on GitHub</a><a class="btn sm" href="https://abdullahkhan-data.github.io/Uplift-Decision-Lab/" target="_blank" rel="noopener">Live demo</a></div>
 </article>
 <article class="proj reveal" data-live="true">
   <div class="proj-top"><span class="proj-kind">Project</span><span class="status live-s">Public</span></div>
   <h3>Policy Navigator Agent</h3>
   <p class="proj-tag">Multi-agent RAG for policy questions</p>
-  <p>Orchestrator, retrieval, API, synthesizer and action agents behind a Streamlit UI, with tests.</p>
+  <p>Orchestrator, retrieval, API, synthesizer and action agents behind a Streamlit UI, with tests and CI.</p>
   <div class="tags"><span class="tag">Multi-agent</span><span class="tag">RAG</span><span class="tag">Streamlit</span></div>
   <div class="proj-links"><a class="btn sm" href="https://github.com/abdullahkhan-data/policy-navigator-agent" target="_blank" rel="noopener">Code on GitHub</a></div>
+</article>
+<article class="proj reveal" data-live="true">
+  <div class="proj-top"><span class="proj-kind">Project</span><span class="status live-s">Public</span></div>
+  <h3>Financial Assistant</h3>
+  <p class="proj-tag">FastAPI service for spreadsheet summaries and LLM generation</p>
+  <p>Pluggable in-process vLLM or OpenAI-compatible backends, validated uploads, a non-root Docker image, and tests and CI.</p>
+  <div class="tags"><span class="tag">FastAPI</span><span class="tag">vLLM</span><span class="tag">Docker</span></div>
+  <div class="proj-links"><a class="btn sm" href="https://github.com/abdullahkhan-data/Financial-Assistant" target="_blank" rel="noopener">Code on GitHub</a></div>
 </article>
 <article class="proj reveal" data-live="true">
   <div class="proj-top"><span class="proj-kind">Project</span><span class="status live-s">Public</span></div>

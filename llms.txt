@@ -22,7 +22,11 @@ About 6 years of experience. Led AI engineering on a 400+ user national AI progr
 
 ## Open source
 
+- [Sanad](https://github.com/abdullahkhan-data/Sanad): Arabic RAG trust benchmark & reference pipeline
+- [LLM Capacity Planner](https://github.com/abdullahkhan-data/LLM-Capacity-Planner): GPU memory, latency & cost planner for self-hosted LLMs
+- [Uplift Decision Lab](https://github.com/abdullahkhan-data/Uplift-Decision-Lab): Who to target, with which offer, and what it is worth
 - [Policy Navigator Agent](https://github.com/abdullahkhan-data/policy-navigator-agent): Multi-agent RAG for policy questions
+- [Financial Assistant](https://github.com/abdullahkhan-data/Financial-Assistant): FastAPI service for spreadsheet summaries and LLM generation
 - [GitHub profile](https://github.com/abdullahkhan-data): Public code, coursework and experiments
 
 ## Contact

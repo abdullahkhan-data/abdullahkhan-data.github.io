@@ -4,34 +4,55 @@
     {
       "id": "sanad",
       "title": "Sanad",
-      "tagline": "Arabic RAG trust benchmark",
-      "summary": "An open benchmark for how far Arabic retrieval-augmented answers can be trusted.",
-      "tags": ["Arabic NLP", "RAG", "Evaluation"],
-      "repo": "https://github.com/abdullahkhan-data/sanad",
-      "demo": "https://abdullahkhan-data.github.io/sanad/",
+      "tagline": "Arabic RAG trust benchmark & reference pipeline",
+      "summary": "Measures how far Arabic RAG can be trusted: retrieval, dialect and Arabizi robustness, faithfulness and prompt injection. A step-by-step ladder takes ARCD nDCG@10 from 0.733 to 0.850, with an on-prem API, guardrails and Kubernetes manifests.",
+      "tags": ["Arabic NLP", "RAG evaluation", "Guardrails"],
+      "repo": "https://github.com/abdullahkhan-data/Sanad",
+      "demo": "https://abdullahkhan-data.github.io/Sanad/",
       "demoLabel": "Live demo",
       "flagship": true,
-      "live": false
+      "live": true
     },
     {
       "id": "llm-capacity-planner",
       "title": "LLM Capacity Planner",
       "tagline": "GPU memory, latency & cost planner for self-hosted LLMs",
-      "summary": "A calculator for sizing self-hosted LLM deployments: GPU memory, latency and cost.",
-      "tags": ["LLM inference", "GPU sizing", "Self-hosting"],
-      "repo": "https://github.com/abdullahkhan-data/llm-capacity-planner",
-      "demo": "https://abdullahkhan-data.github.io/llm-capacity-planner/",
+      "summary": "Sizes self-hosted deployments from first principles (GQA, MLA, MoE, quantization, vLLM memory accounting), calibrates against load-test results, and generates vLLM commands and Kubernetes/OpenShift manifests.",
+      "tags": ["LLM inference", "GPU sizing", "On-prem"],
+      "repo": "https://github.com/abdullahkhan-data/LLM-Capacity-Planner",
+      "demo": "https://abdullahkhan-data.github.io/LLM-Capacity-Planner/",
       "demoLabel": "Calculator",
       "flagship": true,
-      "live": false
+      "live": true
+    },
+    {
+      "id": "uplift-decision-lab",
+      "title": "Uplift Decision Lab",
+      "tagline": "Who to target, with which offer, and what it is worth",
+      "summary": "Five uplift learners, Qini evaluation with confidence intervals, a budget-constrained targeting optimizer, an ROI simulator, and an executive memo whose every number is checked against the run.",
+      "tags": ["Causal ML", "Uplift modeling", "Decision science"],
+      "repo": "https://github.com/abdullahkhan-data/Uplift-Decision-Lab",
+      "demo": "https://abdullahkhan-data.github.io/Uplift-Decision-Lab/",
+      "demoLabel": "Live demo",
+      "flagship": true,
+      "live": true
     },
     {
       "id": "policy-navigator-agent",
       "title": "Policy Navigator Agent",
       "tagline": "Multi-agent RAG for policy questions",
-      "summary": "Orchestrator, retrieval, API, synthesizer and action agents behind a Streamlit UI, with tests.",
+      "summary": "Orchestrator, retrieval, API, synthesizer and action agents behind a Streamlit UI, with tests and CI.",
       "tags": ["Multi-agent", "RAG", "Streamlit"],
       "repo": "https://github.com/abdullahkhan-data/policy-navigator-agent",
+      "live": true
+    },
+    {
+      "id": "financial-assistant",
+      "title": "Financial Assistant",
+      "tagline": "FastAPI service for spreadsheet summaries and LLM generation",
+      "summary": "Pluggable in-process vLLM or OpenAI-compatible backends, validated uploads, a non-root Docker image, and tests and CI.",
+      "tags": ["FastAPI", "vLLM", "Docker"],
+      "repo": "https://github.com/abdullahkhan-data/Financial-Assistant",
       "live": true
     },
     {
