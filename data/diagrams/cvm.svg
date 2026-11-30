@@ -1,0 +1,14 @@
+<svg viewBox="0 0 760 240" role="img" aria-label="Masked customer data flows into a PostgreSQL data mart, then segmentation, churn, lifetime value and next-best-action models, then an executive KPI suite in bilingual Power BI">
+  <rect class="d-node" x="10" y="90" width="140" height="62" rx="10"/><text class="d-t" x="80" y="116" text-anchor="middle">Customer data</text><text class="d-s" x="80" y="134" text-anchor="middle">masked · de-identified</text>
+  <rect class="d-acc" x="170" y="90" width="140" height="62" rx="10"/><text class="d-t" x="240" y="116" text-anchor="middle">Data mart</text><text class="d-s" x="240" y="134" text-anchor="middle">PostgreSQL · SQL</text>
+  <rect class="d-node" x="345" y="10" width="170" height="46" rx="10"/><text class="d-t" x="430" y="38" text-anchor="middle">Segmentation / CVM</text>
+  <rect class="d-node" x="345" y="68" width="170" height="46" rx="10"/><text class="d-t" x="430" y="96" text-anchor="middle">Churn &amp; propensity</text>
+  <rect class="d-node" x="345" y="126" width="170" height="46" rx="10"/><text class="d-t" x="430" y="154" text-anchor="middle">Lifetime value</text>
+  <rect class="d-node" x="345" y="184" width="170" height="46" rx="10"/><text class="d-t" x="430" y="212" text-anchor="middle">Uplift · next best action</text>
+  <path class="d-edge" d="M150 121H168" marker-end="url(#arr)"/>
+  <path class="d-edge" d="M310 121H327"/><path class="d-edge" d="M327 33V207"/>
+  <path class="d-edge" d="M327 33H343" marker-end="url(#arr)"/><path class="d-edge" d="M327 91H343" marker-end="url(#arr)"/><path class="d-edge" d="M327 149H343" marker-end="url(#arr)"/><path class="d-edge" d="M327 207H343" marker-end="url(#arr)"/>
+  <path class="d-edge" d="M515 33H533"/><path class="d-edge" d="M515 91H533"/><path class="d-edge" d="M515 149H533"/><path class="d-edge" d="M515 207H533"/><path class="d-edge" d="M533 33V207"/>
+  <path class="d-edge" d="M533 121H553" marker-end="url(#arr)"/>
+  <rect class="d-acc" x="555" y="70" width="195" height="102" rx="10"/><text class="d-t" x="652" y="106" text-anchor="middle">Executive KPI suite</text><text class="d-s" x="652" y="126" text-anchor="middle">bilingual Power BI (AR / EN)</text><text class="d-s" x="652" y="144" text-anchor="middle">DAX · row-level security</text>
+</svg>

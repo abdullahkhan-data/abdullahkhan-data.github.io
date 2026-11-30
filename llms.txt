@@ -1,0 +1,37 @@
+# Abdullah Khan
+
+> AI engineer and consultant based in Riyadh. Builds self-hosted LLM platforms, guarded Arabic RAG and AI agents, and multimodal GenAI, taken from prototype to production, usually on-site with government, sovereign-investment and financial-services teams. Available immediately; works Saudi evenings for full US overlap.
+
+About 6 years of experience. Led AI engineering on a 400+ user national AI program for the Saudi Ministry of Commerce (via Infosys Consulting). Most recently a data scientist via StatusNeo on a McKinsey & Company engagement. Some clients are anonymized for confidentiality. Rates are not published.
+
+## Case studies
+
+- [Sovereign, self-hosted LLM platform](https://abdullahkhan-data.github.io/work/platform/): A private GPU platform serving open-weight LLMs to a 400+ user national program, with every application behind one gateway and all data kept in-country.
+- [Arabic RAG with guarded agents](https://abdullahkhan-data.github.io/work/rag/): Question answering and policy summarization over Arabic regulatory documents, built so answers stay grounded and risky actions need a human to approve them.
+- [Arabic slide-to-video AI presenter](https://abdullahkhan-data.github.io/work/video/): A fully self-hosted pipeline that turns a slide deck into a narrated, lip-synced presenter video in Saudi-dialect Arabic.
+- [Large Action Model agents](https://abdullahkhan-data.github.io/work/lam/): Agents that go beyond chat to carry out multi-step tasks inside enterprise software, built while I grew from junior engineer to team lead.
+- [Document intelligence on Palantir Foundry](https://abdullahkhan-data.github.io/work/foundry/): Turned unstructured capital-project documents into structured data that analysts, and an AI agent, can query.
+- [Customer value analytics](https://abdullahkhan-data.github.io/work/cvm/): Segmentation, churn, lifetime value and next-best-action models feeding the KPI suite of a commercial transformation.
+
+## Engagement
+
+- [Work with me](https://abdullahkhan-data.github.io/#engage): embedded on a consulting or client team; fixed-scope build or PoC to production; architecture and LLM-platform review; advisory.
+- [FAQ](https://abdullahkhan-data.github.io/#faq): availability, time zones, NDA, on-site vs remote, data residency, measuring success.
+- [Capability statement (PDF)](https://abdullahkhan-data.github.io/Abdullah_Khan_Capability_Statement.pdf)
+- [CV (PDF)](https://abdullahkhan-data.github.io/Abdullah_Khan_AI_Engineer_CV.pdf)
+
+## Open source
+
+- [Policy Navigator Agent](https://github.com/abdullahkhan-data/policy-navigator-agent): Multi-agent RAG for policy questions
+- [GitHub profile](https://github.com/abdullahkhan-data): Public code, coursework and experiments
+
+## Contact
+
+- [Contact section and project brief form](https://abdullahkhan-data.github.io/#contact)
+- [LinkedIn](https://www.linkedin.com/in/ak901d)
+- [GitHub](https://github.com/abdullahkhan-data)
+- [vCard](https://abdullahkhan-data.github.io/abdullah-khan.vcf)
+
+## Optional
+
+- [Full case-study text](https://abdullahkhan-data.github.io/llms-full.txt)

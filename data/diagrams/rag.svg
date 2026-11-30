@@ -1,0 +1,12 @@
+<svg viewBox="0 0 760 250" role="img" aria-label="User question passes an input guardrail to a LangGraph agent that uses a retriever and tools, drafts an answer and passes output checks with human approval">
+  <rect class="d-node" x="10" y="20" width="132" height="62" rx="10"/><text class="d-t" x="76" y="46" text-anchor="middle">User question</text><text class="d-s" x="76" y="64" text-anchor="middle">Arabic or English</text>
+  <rect class="d-node" x="162" y="20" width="132" height="62" rx="10"/><text class="d-t" x="228" y="46" text-anchor="middle">Input guardrail</text><text class="d-s" x="228" y="64" text-anchor="middle">prompt-injection check</text>
+  <rect class="d-acc" x="314" y="20" width="132" height="62" rx="10"/><text class="d-t" x="380" y="46" text-anchor="middle">LangGraph agent</text><text class="d-s" x="380" y="64" text-anchor="middle">plan · route · loop</text>
+  <rect class="d-node" x="466" y="20" width="132" height="62" rx="10"/><text class="d-t" x="532" y="46" text-anchor="middle">LLM draft</text><text class="d-s" x="532" y="64" text-anchor="middle">with citations</text>
+  <rect class="d-node" x="618" y="20" width="132" height="62" rx="10"/><text class="d-t" x="684" y="46" text-anchor="middle">Output checks</text><text class="d-s" x="684" y="64" text-anchor="middle">grounding · approval</text>
+  <path class="d-edge" d="M142 51H160" marker-end="url(#arr)"/><path class="d-edge" d="M294 51H312" marker-end="url(#arr)"/><path class="d-edge" d="M446 51H464" marker-end="url(#arr)"/><path class="d-edge" d="M598 51H616" marker-end="url(#arr)"/>
+  <path class="d-dash" d="M355 82L285 150"/><path class="d-dash" d="M405 82L475 150"/>
+  <rect class="d-node" x="190" y="150" width="190" height="58" rx="10"/><text class="d-t" x="285" y="174" text-anchor="middle">Retriever</text><text class="d-s" x="285" y="192" text-anchor="middle">Arabic-aware chunks · vector DB</text>
+  <rect class="d-node" x="390" y="150" width="190" height="58" rx="10"/><text class="d-t" x="485" y="174" text-anchor="middle">Tools</text><text class="d-s" x="485" y="192" text-anchor="middle">scoped permissions</text>
+  <text class="d-k" x="618" y="180">−40%</text><text class="d-s" x="618" y="196">hallucinations</text>
+</svg>

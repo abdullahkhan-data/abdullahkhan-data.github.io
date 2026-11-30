@@ -1,0 +1,48 @@
+{
+  "_comment": "Open source & demos. Set \"live\": true once a repo/demo is public; cards with live:false show 'In progress' and render no links. Re-run tools/build.py after editing.",
+  "projects": [
+    {
+      "id": "sanad",
+      "title": "Sanad",
+      "tagline": "Arabic RAG trust benchmark",
+      "summary": "An open benchmark for how far Arabic retrieval-augmented answers can be trusted.",
+      "tags": ["Arabic NLP", "RAG", "Evaluation"],
+      "repo": "https://github.com/abdullahkhan-data/sanad",
+      "demo": "https://abdullahkhan-data.github.io/sanad/",
+      "demoLabel": "Live demo",
+      "flagship": true,
+      "live": false
+    },
+    {
+      "id": "llm-capacity-planner",
+      "title": "LLM Capacity Planner",
+      "tagline": "GPU memory, latency & cost planner for self-hosted LLMs",
+      "summary": "A calculator for sizing self-hosted LLM deployments: GPU memory, latency and cost.",
+      "tags": ["LLM inference", "GPU sizing", "Self-hosting"],
+      "repo": "https://github.com/abdullahkhan-data/llm-capacity-planner",
+      "demo": "https://abdullahkhan-data.github.io/llm-capacity-planner/",
+      "demoLabel": "Calculator",
+      "flagship": true,
+      "live": false
+    },
+    {
+      "id": "policy-navigator-agent",
+      "title": "Policy Navigator Agent",
+      "tagline": "Multi-agent RAG for policy questions",
+      "summary": "Orchestrator, retrieval, API, synthesizer and action agents behind a Streamlit UI, with tests.",
+      "tags": ["Multi-agent", "RAG", "Streamlit"],
+      "repo": "https://github.com/abdullahkhan-data/policy-navigator-agent",
+      "live": true
+    },
+    {
+      "id": "github",
+      "title": "GitHub profile",
+      "tagline": "Public code, coursework and experiments",
+      "summary": "Everything public, from university coursework to current projects. Client work stays private.",
+      "tags": ["Python", "PyTorch", "LangChain"],
+      "repo": "https://github.com/abdullahkhan-data",
+      "repoLabel": "View profile",
+      "live": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<svg viewBox="0 0 760 320" role="img" aria-label="Applications call a LiteLLM gateway, which routes to vLLM, Triton and NVIDIA NIM running on OpenShift with the NVIDIA GPU Operator">
+  <rect class="d-node" x="10" y="10" width="175" height="46" rx="10"/><text class="d-t" x="97" y="38" text-anchor="middle">Arabic RAG apps</text>
+  <rect class="d-node" x="198" y="10" width="175" height="46" rx="10"/><text class="d-t" x="285" y="38" text-anchor="middle">AI agents</text>
+  <rect class="d-node" x="386" y="10" width="175" height="46" rx="10"/><text class="d-t" x="473" y="38" text-anchor="middle">Private coding assistant</text>
+  <rect class="d-node" x="574" y="10" width="176" height="46" rx="10"/><text class="d-t" x="662" y="38" text-anchor="middle">Slide-to-video</text>
+  <path class="d-edge" d="M97 56V88" marker-end="url(#arr)"/><path class="d-edge" d="M285 56V88" marker-end="url(#arr)"/><path class="d-edge" d="M473 56V88" marker-end="url(#arr)"/><path class="d-edge" d="M662 56V88" marker-end="url(#arr)"/>
+  <rect class="d-acc" x="10" y="90" width="740" height="52" rx="10"/><text class="d-t" x="380" y="113" text-anchor="middle">LiteLLM gateway</text><text class="d-s" x="380" y="130" text-anchor="middle">one API · model routing · keys &amp; usage tracking</text>
+  <path class="d-edge" d="M130 142V168" marker-end="url(#arr)"/><path class="d-edge" d="M380 142V168" marker-end="url(#arr)"/><path class="d-edge" d="M630 142V168" marker-end="url(#arr)"/>
+  <rect class="d-node" x="10" y="170" width="240" height="56" rx="10"/><text class="d-t" x="130" y="194" text-anchor="middle">vLLM</text><text class="d-s" x="130" y="212" text-anchor="middle">GPT-OSS-120B · Qwen · DeepSeek</text>
+  <rect class="d-node" x="260" y="170" width="240" height="56" rx="10"/><text class="d-t" x="380" y="194" text-anchor="middle">NVIDIA Triton</text><text class="d-s" x="380" y="212" text-anchor="middle">multimodal · dynamic GPU allocation</text>
+  <rect class="d-node" x="510" y="170" width="240" height="56" rx="10"/><text class="d-t" x="630" y="194" text-anchor="middle">NVIDIA NIM</text><text class="d-s" x="630" y="212" text-anchor="middle">optimized model containers</text>
+  <path class="d-edge" d="M130 226V250" marker-end="url(#arr)"/><path class="d-edge" d="M380 226V250" marker-end="url(#arr)"/><path class="d-edge" d="M630 226V250" marker-end="url(#arr)"/>
+  <rect class="d-acc" x="10" y="252" width="740" height="58" rx="10"/><text class="d-t" x="380" y="276" text-anchor="middle">Red Hat OpenShift + NVIDIA GPU Operator</text><text class="d-s" x="380" y="294" text-anchor="middle">H100 &amp; L40S · MIG · time-slicing · GitOps CI/CD</text>
+</svg>

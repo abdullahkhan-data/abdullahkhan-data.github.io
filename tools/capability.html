@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Abdullah Khan · Capability Statement</title>
+<!-- Source for Abdullah_Khan_Capability_Statement.pdf. Re-print with: uv run --python 3.12 tools/build.py --pdf
+     Only facts already on the site / CV. Keep it to one A4 page. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:12mm 14mm}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;font-size:9.1pt;line-height:1.42;color:#16181b}
+a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0d7a70;padding-bottom:7px}
+h1{font-size:21pt;letter-spacing:-.4px;line-height:1}
+.kicker{font-size:8pt;letter-spacing:1.6px;text-transform:uppercase;color:#0d7a70;font-weight:600;margin-bottom:4px}
+.role{font-size:10.5pt;color:#0d7a70;font-weight:600;margin-top:4px}
+.contact{text-align:right;font-size:8.3pt;color:#444;line-height:1.55}
+.pos{font-family:"Instrument Serif",Georgia,serif;font-size:15.5pt;line-height:1.2;margin:10px 0 2px;color:#111}
+.pos em{color:#0d7a70}
+.lede{color:#333;margin-top:4px}
+h2{font-size:8.4pt;letter-spacing:1.6px;text-transform:uppercase;color:#0d7a70;margin:11px 0 5px;border-bottom:1px solid #dcdcd6;padding-bottom:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.cap b{display:block;font-size:9.3pt}
+.cap span{color:#444}
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.out{border:1px solid #dcdcd6;border-radius:6px;padding:6px 8px}
+.out b{display:block;font-size:12.5pt;color:#0d7a70;line-height:1.1}
+.out span{font-size:8.2pt;color:#333}
+.out i{display:block;font-style:normal;font-size:7.6pt;color:#666;margin-top:2px}
+.eng b{font-size:9.2pt}
+.eng span{color:#444}
+ul{padding-left:13px} li{margin-bottom:2px}
+.foot{margin-top:10px;padding-top:6px;border-top:1px solid #dcdcd6;display:flex;justify-content:space-between;font-size:8.1pt;color:#555}
+.pill{display:inline-block;background:#e2f2ef;color:#0a5f57;font-weight:600;border-radius:99px;padding:1px 8px;font-size:8.2pt}
+</style></head>
+<body>
+<header>
+  <div><div class="kicker">Capability statement</div><h1>Abdullah Khan</h1><div class="role">AI Engineer &amp; Consultant · LLMs, Agentic AI &amp; Production MLOps</div></div>
+  <div class="contact"><span class="pill">Available immediately</span><br>Riyadh · works Saudi evenings for full US overlap (9–5 PT)<br>+966 54 425 7949 (phone &amp; WhatsApp)<br>abdullahkhancsc@gmail.com<br>abdullahkhan-data.github.io · linkedin.com/in/ak901d</div>
+</header>
+
+<p class="pos">AI that leaves the lab <em>and ships.</em></p>
+<p class="lede">~6 years taking LLM and machine-learning systems from prototype to production for government, sovereign-investment, financial-services and enterprise clients, usually on-site with the client team and alongside consulting partners. I build self-hosted LLM platforms, guarded Arabic RAG and AI agents, and multimodal GenAI, and I measure every result.</p>
+
+<h2>Core capabilities</h2>
+<div class="grid2">
+  <div class="cap"><b>LLM applications &amp; AI agents</b><span>RAG and multi-step agents with guardrails, scoped permissions and human approval. LangGraph, MCP, LlamaIndex.</span></div>
+  <div class="cap"><b>Self-hosted LLM platforms &amp; inference</b><span>Private GPU inference on Kubernetes/OpenShift behind one gateway. vLLM, Triton, NIM, LiteLLM, H100/L40S.</span></div>
+  <div class="cap"><b>Fine-tuning &amp; evaluation</b><span>SFT, LoRA/QLoRA, DPO; golden datasets, LLM-as-judge and latency benchmarks. Langfuse, LangSmith.</span></div>
+  <div class="cap"><b>Applied ML for business decisions</b><span>Segmentation, churn, lifetime value, next-best-action and forecasting, turned into executive KPIs and dashboards.</span></div>
+</div>
+
+<h2>Selected outcomes</h2>
+<div class="outs">
+  <div class="out"><b>7 s → 0.9 s</b><span>time to first token on a self-hosted LLM platform</span><i>National AI program, 400+ users · Saudi Ministry of Commerce</i></div>
+  <div class="out"><b>−40%</b><span>hallucinations in Arabic RAG with guarded agents</span><i>Golden datasets + LLM-as-judge · same program</i></div>
+  <div class="out"><b>30 s → 5 s</b><span>per slide in a self-hosted Arabic slide-to-video pipeline</span><i>NVIDIA Triton on 8× L40S · 10 concurrent users</i></div>
+  <div class="out"><b>3 s → 0.5 s</b><span>time to first token for an agent on a self-hosted model</span><i>Palantir Foundry/AIP · sovereign wealth fund</i></div>
+  <div class="out"><b>Team of 5</b><span>customer value analytics and executive KPI suite</span><i>McKinsey &amp; Company engagement · Saudi financial services</i></div>
+  <div class="out"><b>23</b><span>people led (5 AI engineers, 18 annotators) on Large Action Model agents</span><i>Agile Loop · junior engineer to team lead</i></div>
+</div>
+
+<h2>Engagement models</h2>
+<div class="grid2">
+  <div class="eng"><b>Embedded on a consulting or client team.</b> <span>Full- or part-time, on-site or remote. Working systems, evaluation results, executive-ready readouts, handover.</span></div>
+  <div class="eng"><b>Fixed-scope build, PoC to production.</b> <span>Prototype on your data against an agreed metric; deployment with CI/CD, evaluation and monitoring; runbooks.</span></div>
+  <div class="eng"><b>Architecture &amp; LLM-platform review.</b> <span>Written assessment of architecture, serving, latency and evaluation; build vs. buy vs. self-host; readout.</span></div>
+  <div class="eng"><b>Advisory.</b> <span>Working sessions on feasibility and roadmap; reviews of designs, proposals and evaluation results.</span></div>
+</div>
+
+<h2>Delivered with &amp; for</h2>
+<div class="grid2">
+  <div><b>Clients (on-site):</b> Saudi Ministry of Commerce · a sovereign wealth fund · a leading Saudi financial services firm</div>
+  <div><b>Consulting firms:</b> McKinsey &amp; Company (via StatusNeo) · Infosys Consulting · a global management consulting firm. <b>Employer:</b> Agile Loop</div>
+</div>
+
+<h2>Working style</h2>
+<div class="grid2">
+  <div>Delivered under SDAIA, NDMO, PDPL and SAMA requirements; masked, de-identified data; NDA before details are shared.</div>
+  <div>English (IELTS 8.0) · Urdu · Hindi · Arabic (working). BS in Artificial Intelligence, GIKI.</div>
+</div>
+
+<div class="foot"><span>How engagements start: intro call → scoping note → plan.</span><span>Case studies: abdullahkhan-data.github.io/work/</span></div>
+</body></html>

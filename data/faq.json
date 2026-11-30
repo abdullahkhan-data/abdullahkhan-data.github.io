@@ -1,0 +1,29 @@
+{
+  "_comment": "Engagement FAQ. Rendered into index.html and the FAQPage JSON-LD by tools/build.py. Plain text only.",
+  "faq": [
+    {
+      "q": "When can you start, and which time zones do you cover?",
+      "a": "I'm available immediately. I'm based in Riyadh (GMT+3) and work Saudi evenings for US clients, which gives full overlap with US business hours (9–5 PT). For full-time roles I'm fully flexible."
+    },
+    {
+      "q": "Will you sign an NDA? How do you handle confidentiality?",
+      "a": "Yes. I'm glad to sign your NDA, or work under your firm's, before any details are shared. Client names, data and systems stay confidential: the case studies on this site are anonymized where needed, and every diagram is my own simplified drawing with no client data."
+    },
+    {
+      "q": "Do you work on-site or remotely?",
+      "a": "Both. Most of my engagements have been on-site in Riyadh, embedded with the client team alongside consulting partners and executives. I also work remotely, full-time or part-time, on US hours."
+    },
+    {
+      "q": "Can you build on self-hosted or on-prem infrastructure with data-residency rules?",
+      "a": "Yes, that is most of my recent work. I've built a self-hosted LLM platform on Red Hat OpenShift with H100 and L40S GPUs where data could not leave the client's infrastructure, deployed open models on-premises, and worked on masked, de-identified data in SDAIA, NDMO, PDPL and SAMA-regulated environments."
+    },
+    {
+      "q": "How do you measure success?",
+      "a": "We agree on the metric that defines success at the start, before building anything. Then I measure against it: golden datasets and LLM-as-judge for answer quality, benchmarks for time to first token and latency, uptime for serving, and adoption after go-live."
+    },
+    {
+      "q": "Can you work as part of a consulting firm's team?",
+      "a": "Yes. I've delivered on-site as part of consulting teams with Infosys Consulting, on a McKinsey & Company engagement via StatusNeo, and for a global management consulting firm, working with partners and the client's executives."
+    }
+  ]
+}

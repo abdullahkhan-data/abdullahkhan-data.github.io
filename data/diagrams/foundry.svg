@@ -1,0 +1,11 @@
+<svg viewBox="0 0 760 230" role="img" aria-label="Project documents flow through bronze, silver and gold ontology layers in Palantir Foundry; an agent harness on a self-hosted Kimi K3 model serves analysts">
+  <text class="d-k" x="180" y="16">Palantir Foundry · medallion pipelines</text>
+  <rect class="d-node" x="10" y="30" width="150" height="62" rx="10"/><text class="d-t" x="85" y="56" text-anchor="middle">Project documents</text><text class="d-s" x="85" y="74" text-anchor="middle">BOQs · changes · cost plans</text>
+  <rect class="d-node" x="180" y="30" width="110" height="62" rx="10"/><text class="d-t" x="235" y="56" text-anchor="middle">Bronze</text><text class="d-s" x="235" y="74" text-anchor="middle">raw files</text>
+  <rect class="d-node" x="310" y="30" width="120" height="62" rx="10"/><text class="d-t" x="370" y="56" text-anchor="middle">Silver</text><text class="d-s" x="370" y="74" text-anchor="middle">parsed &amp; extracted</text>
+  <rect class="d-acc" x="450" y="30" width="140" height="62" rx="10"/><text class="d-t" x="520" y="56" text-anchor="middle">Gold / Ontology</text><text class="d-s" x="520" y="74" text-anchor="middle">typed project objects</text>
+  <rect class="d-node" x="610" y="30" width="140" height="62" rx="10"/><text class="d-t" x="680" y="56" text-anchor="middle">Analysts</text><text class="d-s" x="680" y="74" text-anchor="middle">cost analysis &amp; Q&amp;A</text>
+  <path class="d-edge" d="M160 61H178" marker-end="url(#arr)"/><path class="d-edge" d="M290 61H308" marker-end="url(#arr)"/><path class="d-edge" d="M430 61H448" marker-end="url(#arr)"/><path class="d-edge" d="M590 61H608" marker-end="url(#arr)"/>
+  <path class="d-dash" d="M520 92V154"/><path class="d-dash" d="M680 92V154"/>
+  <rect class="d-acc" x="450" y="154" width="300" height="60" rx="10"/><text class="d-t" x="600" y="179" text-anchor="middle">Agent harness · self-hosted Kimi K3</text><text class="d-s" x="600" y="197" text-anchor="middle">tools over the ontology · TTFT 3 s → 0.5 s</text>
+</svg>

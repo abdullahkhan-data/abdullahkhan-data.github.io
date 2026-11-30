@@ -1,0 +1,140 @@
+{
+  "_comment": "Single source of truth for case studies. Only confirmed facts; client names kept as agreed. Run `uv run --python 3.12 tools/build.py` after editing. Diagrams live in data/diagrams/<id>.svg.",
+  "cases": [
+    {
+      "id": "platform", "cat": ["platform"], "big": true,
+      "client": "Government · national AI program",
+      "title": "Sovereign, self-hosted LLM platform",
+      "summary": "A private GPU platform serving open-weight LLMs to a 400+ user national program, with every application behind one gateway and all data kept in-country.",
+      "metric": ["7 s → 0.9 s", "time to first token"],
+      "context": "The Saudi Ministry of Commerce needed generative AI across a national program, but regulation (SDAIA, NDMO, PDPL) meant data could not leave its own infrastructure. I led the AI engineering team, working on-site with Infosys Consulting and reporting to the Deputy Minister.",
+      "constraints": [
+        "Data residency: under SDAIA, NDMO and PDPL requirements, data could not leave the ministry's own infrastructure.",
+        "Shared hardware: a fixed pool of H100 and L40S GPUs had to serve several workloads at once.",
+        "No PII could reach outside tools, including developer tooling."
+      ],
+      "approach": [
+        "Designed and ran the platform on Red Hat OpenShift with NVIDIA H100 and L40S GPUs, using the GPU Operator, MIG and time-slicing to share GPUs across workloads.",
+        "Served GPT-OSS-120B, Qwen, DeepSeek and Llama through vLLM, NVIDIA Triton and NVIDIA NIM.",
+        "Put a LiteLLM gateway in front, so every application uses one API with model routing, keys and usage tracking.",
+        "Cut response time with batching and quantization; benchmarked open models on Arabic tasks for TTFT, latency and quality.",
+        "Shipped with GitOps CI/CD on Docker and Kubernetes, and set up a private coding assistant (self-hosted Qwen in VS Code) so no PII left the environment."
+      ],
+      "results": [["7 s → 0.9 s", "time to first token"], ["−30%", "inference latency"], ["99%+", "endpoint uptime"], ["400+", "users on the program"]],
+      "measured": "Time to first token and latency come from the benchmarks run on the platform's open models on Arabic tasks.",
+      "role": "AI Engineering Lead (Data Scientist + Data Engineer) via Infosys Consulting, on-site at the ministry. I led the AI engineering team, reported to the Deputy Minister, and designed and ran the platform.",
+      "stack": ["OpenShift", "Kubernetes", "vLLM", "NVIDIA Triton", "NVIDIA NIM", "LiteLLM", "H100 / L40S", "GPT-OSS-120B", "Qwen", "DeepSeek"]
+    },
+    {
+      "id": "rag", "cat": ["agents"], "big": true,
+      "client": "Government · regulated content",
+      "title": "Arabic RAG with guarded agents",
+      "summary": "Question answering and policy summarization over Arabic regulatory documents, built so answers stay grounded and risky actions need a human to approve them.",
+      "metric": ["−40%", "hallucinations"],
+      "context": "Staff needed fast, reliable answers from large volumes of Arabic regulatory documents. In a government setting a confident wrong answer is worse than no answer, so grounding and control mattered as much as speed.",
+      "constraints": [
+        "Arabic source documents, some of them scanned, so retrieval had to handle OCR output.",
+        "A confident wrong answer is worse than no answer, so answers had to stay grounded in the documents.",
+        "Sensitive actions needed a human to approve them."
+      ],
+      "approach": [
+        "Built Arabic-aware document chunking and retrieval over a vector store, with OCR for scanned documents.",
+        "Orchestrated LangGraph agent workflows that plan, retrieve, call tools and loop until they have a grounded answer.",
+        "Added guardrails against prompt injection and hallucination, scoped agent permissions, and human approval steps.",
+        "Measured quality with golden datasets and LLM-as-judge scoring, and fine-tuned with SFT and LoRA where prompting was not enough."
+      ],
+      "results": [["−40%", "hallucinations"], ["Human-in-the-loop", "approval for sensitive actions"]],
+      "measured": "Answer quality, including hallucinations, was scored against golden datasets with LLM-as-judge.",
+      "role": "AI Engineering Lead on the same national program. I built the retrieval, agent and guardrail layers and the evaluation set-up.",
+      "stack": ["LangGraph", "LangChain", "Qwen", "GPT-OSS", "FAISS / Milvus", "LoRA", "Langfuse", "FastAPI"]
+    },
+    {
+      "id": "video", "cat": ["multimodal"],
+      "client": "Government · Saudi Ministry of Commerce",
+      "title": "Arabic slide-to-video AI presenter",
+      "summary": "A fully self-hosted pipeline that turns a slide deck into a narrated, lip-synced presenter video in Saudi-dialect Arabic.",
+      "metric": ["6×", "faster per slide"],
+      "context": "The ministry wanted narrated presenter videos produced from slide decks without sending content to outside services. Off-the-shelf open voice models only spoke classical Arabic, which sounds wrong to a Saudi audience.",
+      "constraints": [
+        "Fully self-hosted: no content could be sent to outside services.",
+        "Open voice models only spoke classical Arabic, not Saudi dialect.",
+        "Several users had to share 8× L40S GPUs at the same time."
+      ],
+      "approach": [
+        "Read and understood slides with a quantized Qwen2.5-VL vision-language model.",
+        "Fine-tuned the XTTS voice model on about 20 hours of Saudi-dialect speech, used under a signed agreement with the speaker, and added diacritics with the open-source CATT model so the voice pronounces dialect words correctly.",
+        "Generated the presenter video with LatentSync lip-sync.",
+        "Moved GPU scheduling to NVIDIA Triton for dynamic allocation across 8× L40S GPUs (48 GB each)."
+      ],
+      "results": [["30 s → 5 s", "processing per slide"], ["10", "concurrent users"], ["8× L40S", "GPUs, fully self-hosted"]],
+      "note": "In informal listening, most people could not tell the voice was AI-generated.",
+      "role": "AI Engineering Lead on the national program. I built the pipeline and moved its GPU scheduling to NVIDIA Triton.",
+      "stack": ["Qwen2.5-VL", "XTTS", "CATT", "LatentSync", "NVIDIA Triton", "PyTorch", "Hugging Face"]
+    },
+    {
+      "id": "lam", "cat": ["agents"],
+      "client": "AI startup · Agile Loop",
+      "title": "Large Action Model agents",
+      "summary": "Agents that go beyond chat to carry out multi-step tasks inside enterprise software, built while I grew from junior engineer to team lead.",
+      "metric": ["23", "people led"],
+      "context": "Agile Loop built Large Action Models: AI that does the work in enterprise apps instead of only describing it. I joined as a junior engineer, was promoted twice, and led the team in my final year.",
+      "constraints": [
+        "Agents act inside real enterprise applications, not only in chat.",
+        "Some models had to run on-premises (Llama and Mistral)."
+      ],
+      "approach": [
+        "Built agents that plan a goal into steps and choose the next action in real applications.",
+        "Trained them with multi-agent reinforcement learning, RLHF, DPO and GRPO.",
+        "Connected tools through MCP servers (including Slack) and deployed Llama and Mistral on-premises.",
+        "Led a team of 23 (5 AI engineers and 18 data annotators) running the data and quality loop behind training.",
+        "Also shipped enterprise assistants on Azure OpenAI, AI Foundry and AI Search, plus Django/FastAPI/React products on GCP and Azure."
+      ],
+      "results": [["23", "people led (5 engineers + 18 annotators)"], ["−40%", "HR processing time (Azure OpenAI HR bot)"], ["+30%", "department efficiency (HR & finance bots)"]],
+      "role": "Junior AI Engineer → AI Engineer → AI Team Lead (Dec 2020 – Feb 2025). Promoted twice; in my final year I led a team of 23: 5 AI engineers and 18 data annotators.",
+      "stack": ["PyTorch", "RLHF", "DPO", "GRPO", "MCP", "Azure OpenAI", "Vertex AI", "Django", "React"]
+    },
+    {
+      "id": "foundry", "cat": ["agents", "data"],
+      "client": "Sovereign wealth fund",
+      "title": "Document intelligence on Palantir Foundry",
+      "summary": "Turned unstructured capital-project documents into structured data that analysts, and an AI agent, can query.",
+      "metric": ["3 s → 0.5 s", "time to first token"],
+      "context": "Working on-site for a global management consulting firm, I joined a sovereign wealth fund team whose cost data was locked in project documents: bills of quantities, change requests and cost plans.",
+      "constraints": [
+        "Cost data was locked in unstructured documents: bills of quantities, change requests and cost plans.",
+        "The agent ran on a self-hosted model (Kimi K3)."
+      ],
+      "approach": [
+        "Built medallion (bronze/silver/gold) pipelines in Palantir Foundry with transforms, ontology objects and Functions.",
+        "Extracted line items and costs from documents with AI, and analyzed them with pandas and NumPy.",
+        "Built a custom agent harness on a self-hosted Kimi K3 model, using Palantir AIP, with tools over the ontology.",
+        "Supported RFP and vendor evaluation for AI platform decisions."
+      ],
+      "results": [["3 s → 0.5 s", "time to first token (−83%)"]],
+      "role": "Forward Deployed Engineer (AI + Data) for a global management consulting firm, on-site at the fund. I built the Foundry pipelines and the agent harness.",
+      "stack": ["Palantir Foundry", "Palantir AIP", "PySpark", "pandas", "NumPy", "Kimi K3", "Python"]
+    },
+    {
+      "id": "cvm", "cat": ["data"], "wide": true,
+      "client": "Financial services · McKinsey & Company engagement",
+      "title": "Customer value analytics",
+      "summary": "Segmentation, churn, lifetime value and next-best-action models feeding the KPI suite of a commercial transformation.",
+      "metric": ["Team of 5", "led on-site"],
+      "context": "A McKinsey-led commercial transformation at a leading Saudi financial services firm needed a single view of customer value to guide marketing and relationship management. I lead a team of five, working with McKinsey partners and the client’s C-level executives.",
+      "constraints": [
+        "SAMA-regulated environment: work only on masked, de-identified data.",
+        "Bilingual audience: dashboards in Arabic and English, with row-level security."
+      ],
+      "approach": [
+        "Built customer segmentation and customer value management (CVM) clustering across the full customer base.",
+        "Built churn and propensity models, customer lifetime value, and uplift and next-best-action models.",
+        "Ran campaign performance and ROI analytics, plus time-series forecasting of market movements and their impact.",
+        "Designed a PostgreSQL data mart and an executive KPI suite in bilingual (Arabic/English) Power BI with DAX and row-level security.",
+        "Worked only on masked, de-identified data in a SAMA-regulated environment."
+      ],
+      "results": [["Full base", "every customer scored"], ["C-level", "executive KPI suite"], ["AR / EN", "bilingual dashboards"]],
+      "role": "Data Scientist via StatusNeo on a McKinsey & Company engagement, on-site at the client. I lead a team of five and work with McKinsey partners and the client's C-level executives.",
+      "stack": ["Python", "scikit-learn", "XGBoost", "SQL", "PostgreSQL", "Power BI", "DAX", "Plotly / Dash"]
+    }
+  ]
+}

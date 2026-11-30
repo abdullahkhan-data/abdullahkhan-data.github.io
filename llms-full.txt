@@ -1,0 +1,235 @@
+# Abdullah Khan · case studies (full text)
+
+> AI engineer and consultant, Riyadh. Available immediately. Some clients are anonymized; diagrams on the site are simplified drawings with no client data.
+
+## Sovereign, self-hosted LLM platform
+
+URL: https://abdullahkhan-data.github.io/work/platform/
+Client: Government · national AI program
+
+A private GPU platform serving open-weight LLMs to a 400+ user national program, with every application behind one gateway and all data kept in-country.
+
+### Problem
+
+The Saudi Ministry of Commerce needed generative AI across a national program, but regulation (SDAIA, NDMO, PDPL) meant data could not leave its own infrastructure. I led the AI engineering team, working on-site with Infosys Consulting and reporting to the Deputy Minister.
+
+### Constraints
+
+- Data residency: under SDAIA, NDMO and PDPL requirements, data could not leave the ministry's own infrastructure.
+- Shared hardware: a fixed pool of H100 and L40S GPUs had to serve several workloads at once.
+- No PII could reach outside tools, including developer tooling.
+
+### Approach
+
+- Designed and ran the platform on Red Hat OpenShift with NVIDIA H100 and L40S GPUs, using the GPU Operator, MIG and time-slicing to share GPUs across workloads.
+- Served GPT-OSS-120B, Qwen, DeepSeek and Llama through vLLM, NVIDIA Triton and NVIDIA NIM.
+- Put a LiteLLM gateway in front, so every application uses one API with model routing, keys and usage tracking.
+- Cut response time with batching and quantization; benchmarked open models on Arabic tasks for TTFT, latency and quality.
+- Shipped with GitOps CI/CD on Docker and Kubernetes, and set up a private coding assistant (self-hosted Qwen in VS Code) so no PII left the environment.
+
+### Impact
+
+- 7 s → 0.9 s: time to first token
+- −30%: inference latency
+- 99%+: endpoint uptime
+- 400+: users on the program
+
+How it was measured: Time to first token and latency come from the benchmarks run on the platform's open models on Arabic tasks.
+
+### My role
+
+AI Engineering Lead (Data Scientist + Data Engineer) via Infosys Consulting, on-site at the ministry. I led the AI engineering team, reported to the Deputy Minister, and designed and ran the platform.
+
+### Stack
+
+OpenShift, Kubernetes, vLLM, NVIDIA Triton, NVIDIA NIM, LiteLLM, H100 / L40S, GPT-OSS-120B, Qwen, DeepSeek
+
+## Arabic RAG with guarded agents
+
+URL: https://abdullahkhan-data.github.io/work/rag/
+Client: Government · regulated content
+
+Question answering and policy summarization over Arabic regulatory documents, built so answers stay grounded and risky actions need a human to approve them.
+
+### Problem
+
+Staff needed fast, reliable answers from large volumes of Arabic regulatory documents. In a government setting a confident wrong answer is worse than no answer, so grounding and control mattered as much as speed.
+
+### Constraints
+
+- Arabic source documents, some of them scanned, so retrieval had to handle OCR output.
+- A confident wrong answer is worse than no answer, so answers had to stay grounded in the documents.
+- Sensitive actions needed a human to approve them.
+
+### Approach
+
+- Built Arabic-aware document chunking and retrieval over a vector store, with OCR for scanned documents.
+- Orchestrated LangGraph agent workflows that plan, retrieve, call tools and loop until they have a grounded answer.
+- Added guardrails against prompt injection and hallucination, scoped agent permissions, and human approval steps.
+- Measured quality with golden datasets and LLM-as-judge scoring, and fine-tuned with SFT and LoRA where prompting was not enough.
+
+### Impact
+
+- −40%: hallucinations
+- Human-in-the-loop: approval for sensitive actions
+
+How it was measured: Answer quality, including hallucinations, was scored against golden datasets with LLM-as-judge.
+
+### My role
+
+AI Engineering Lead on the same national program. I built the retrieval, agent and guardrail layers and the evaluation set-up.
+
+### Stack
+
+LangGraph, LangChain, Qwen, GPT-OSS, FAISS / Milvus, LoRA, Langfuse, FastAPI
+
+## Arabic slide-to-video AI presenter
+
+URL: https://abdullahkhan-data.github.io/work/video/
+Client: Government · Saudi Ministry of Commerce
+
+A fully self-hosted pipeline that turns a slide deck into a narrated, lip-synced presenter video in Saudi-dialect Arabic.
+
+### Problem
+
+The ministry wanted narrated presenter videos produced from slide decks without sending content to outside services. Off-the-shelf open voice models only spoke classical Arabic, which sounds wrong to a Saudi audience.
+
+### Constraints
+
+- Fully self-hosted: no content could be sent to outside services.
+- Open voice models only spoke classical Arabic, not Saudi dialect.
+- Several users had to share 8× L40S GPUs at the same time.
+
+### Approach
+
+- Read and understood slides with a quantized Qwen2.5-VL vision-language model.
+- Fine-tuned the XTTS voice model on about 20 hours of Saudi-dialect speech, used under a signed agreement with the speaker, and added diacritics with the open-source CATT model so the voice pronounces dialect words correctly.
+- Generated the presenter video with LatentSync lip-sync.
+- Moved GPU scheduling to NVIDIA Triton for dynamic allocation across 8× L40S GPUs (48 GB each).
+
+### Impact
+
+- 30 s → 5 s: processing per slide
+- 10: concurrent users
+- 8× L40S: GPUs, fully self-hosted
+
+In informal listening, most people could not tell the voice was AI-generated.
+
+### My role
+
+AI Engineering Lead on the national program. I built the pipeline and moved its GPU scheduling to NVIDIA Triton.
+
+### Stack
+
+Qwen2.5-VL, XTTS, CATT, LatentSync, NVIDIA Triton, PyTorch, Hugging Face
+
+## Large Action Model agents
+
+URL: https://abdullahkhan-data.github.io/work/lam/
+Client: AI startup · Agile Loop
+
+Agents that go beyond chat to carry out multi-step tasks inside enterprise software, built while I grew from junior engineer to team lead.
+
+### Problem
+
+Agile Loop built Large Action Models: AI that does the work in enterprise apps instead of only describing it. I joined as a junior engineer, was promoted twice, and led the team in my final year.
+
+### Constraints
+
+- Agents act inside real enterprise applications, not only in chat.
+- Some models had to run on-premises (Llama and Mistral).
+
+### Approach
+
+- Built agents that plan a goal into steps and choose the next action in real applications.
+- Trained them with multi-agent reinforcement learning, RLHF, DPO and GRPO.
+- Connected tools through MCP servers (including Slack) and deployed Llama and Mistral on-premises.
+- Led a team of 23 (5 AI engineers and 18 data annotators) running the data and quality loop behind training.
+- Also shipped enterprise assistants on Azure OpenAI, AI Foundry and AI Search, plus Django/FastAPI/React products on GCP and Azure.
+
+### Impact
+
+- 23: people led (5 engineers + 18 annotators)
+- −40%: HR processing time (Azure OpenAI HR bot)
+- +30%: department efficiency (HR & finance bots)
+
+### My role
+
+Junior AI Engineer → AI Engineer → AI Team Lead (Dec 2020 – Feb 2025). Promoted twice; in my final year I led a team of 23: 5 AI engineers and 18 data annotators.
+
+### Stack
+
+PyTorch, RLHF, DPO, GRPO, MCP, Azure OpenAI, Vertex AI, Django, React
+
+## Document intelligence on Palantir Foundry
+
+URL: https://abdullahkhan-data.github.io/work/foundry/
+Client: Sovereign wealth fund
+
+Turned unstructured capital-project documents into structured data that analysts, and an AI agent, can query.
+
+### Problem
+
+Working on-site for a global management consulting firm, I joined a sovereign wealth fund team whose cost data was locked in project documents: bills of quantities, change requests and cost plans.
+
+### Constraints
+
+- Cost data was locked in unstructured documents: bills of quantities, change requests and cost plans.
+- The agent ran on a self-hosted model (Kimi K3).
+
+### Approach
+
+- Built medallion (bronze/silver/gold) pipelines in Palantir Foundry with transforms, ontology objects and Functions.
+- Extracted line items and costs from documents with AI, and analyzed them with pandas and NumPy.
+- Built a custom agent harness on a self-hosted Kimi K3 model, using Palantir AIP, with tools over the ontology.
+- Supported RFP and vendor evaluation for AI platform decisions.
+
+### Impact
+
+- 3 s → 0.5 s: time to first token (−83%)
+
+### My role
+
+Forward Deployed Engineer (AI + Data) for a global management consulting firm, on-site at the fund. I built the Foundry pipelines and the agent harness.
+
+### Stack
+
+Palantir Foundry, Palantir AIP, PySpark, pandas, NumPy, Kimi K3, Python
+
+## Customer value analytics
+
+URL: https://abdullahkhan-data.github.io/work/cvm/
+Client: Financial services · McKinsey & Company engagement
+
+Segmentation, churn, lifetime value and next-best-action models feeding the KPI suite of a commercial transformation.
+
+### Problem
+
+A McKinsey-led commercial transformation at a leading Saudi financial services firm needed a single view of customer value to guide marketing and relationship management. I lead a team of five, working with McKinsey partners and the client’s C-level executives.
+
+### Constraints
+
+- SAMA-regulated environment: work only on masked, de-identified data.
+- Bilingual audience: dashboards in Arabic and English, with row-level security.
+
+### Approach
+
+- Built customer segmentation and customer value management (CVM) clustering across the full customer base.
+- Built churn and propensity models, customer lifetime value, and uplift and next-best-action models.
+- Ran campaign performance and ROI analytics, plus time-series forecasting of market movements and their impact.
+- Designed a PostgreSQL data mart and an executive KPI suite in bilingual (Arabic/English) Power BI with DAX and row-level security.
+- Worked only on masked, de-identified data in a SAMA-regulated environment.
+
+### Impact
+
+- Full base: every customer scored
+- C-level: executive KPI suite
+- AR / EN: bilingual dashboards
+
+### My role
+
+Data Scientist via StatusNeo on a McKinsey & Company engagement, on-site at the client. I lead a team of five and work with McKinsey partners and the client's C-level executives.
+
+### Stack
+
+Python, scikit-learn, XGBoost, SQL, PostgreSQL, Power BI, DAX, Plotly / Dash
